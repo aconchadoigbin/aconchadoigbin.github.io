@@ -64,7 +64,8 @@ button{font:inherit;color:inherit}
 
 /* ===== 3ª dobra · sobre mim ===== */
 .sobre{background:var(--cinza);padding:0 1.4rem clamp(3rem,6vw,5rem)}
-.sobre__grade{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(4.5rem,6vw,5.5rem);align-items:center}
+/* foto menor (até 320px) e o texto ganha a largura; o texto começa já no fundo cinza, alinhado ao topo */
+.sobre__grade{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(4.5rem,6vw,5.5rem);align-items:start}
 .sobre__foto{position:relative;margin-top:-4.5rem;aspect-ratio:10/11;background:var(--preto) 50% 40%/cover;border-radius:0 64px 0 0}
 /* o logo sai 44px para a direita da foto: o gap da grade (mín. 4.5rem = 72px) e a margem no mobile precisam ser maiores que isso */
 .sobre__logo{position:absolute;z-index:1;right:-44px;bottom:-22px;width:92px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:600 .75rem/1.1 var(--f-texto);box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -73,7 +74,9 @@ button{font:inherit;color:inherit}
 /* texto um pouco menor, para o bloco caber na altura da foto ao lado */
 .sobre p{margin:0 0 .75rem;font-size:clamp(.8rem,.25rem + .75vw,.92rem);line-height:1.55;text-align:justify;hyphens:auto}
 .sobre p:last-child{margin-bottom:0}
-.sobre__texto{margin-top:-4.5rem} /* sobe junto com a foto, para os dois ficarem centralizados um com o outro */
+.sobre__texto{padding-top:2.2rem;max-width:62ch}
+.sobre h2,.sobre__nome{text-align:left}
+.sobre p{font-size:clamp(.85rem,.3rem + .7vw,.95rem);line-height:1.6}
 /* marcos com emoji no fim do texto */
 .sobre__marcos{list-style:none;margin:1.3rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(0,0,0,.12);display:grid;gap:.6rem;font-size:.93rem}
 .sobre__marcos li{display:grid;grid-template-columns:1.6rem 1fr;align-items:baseline}
@@ -345,8 +348,10 @@ dialog.stories[open]{display:grid;place-items:center;background:rgba(10,10,10,.9
 /* ===== responsivo ===== */
 @media (max-width:760px){
   .sobre__grade{grid-template-columns:1fr}
-  .sobre__foto{margin-top:-3rem;margin-right:3rem}
-  .sobre__texto{margin-top:0}
+  .sobre__grade{gap:2.6rem}
+  .sobre__foto{margin:-3rem auto 0;width:min(230px,62vw)}
+  .sobre__texto{padding-top:0;margin:0 auto}
+  .sobre h2,.sobre__nome{text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -582,3 +587,7 @@ dialog.stories[open]{display:grid;place-items:center;background:rgba(10,10,10,.9
 /* logo desenhado dentro do círculo branco da foto do sobre mim */
 .sobre__logo{height:92px;overflow:hidden}
 .sobre__logo img{height:74px;width:auto;max-width:none;margin-top:-3px}
+@media (max-width:760px){
+  .sobre__logo{width:74px;height:74px;right:-34px;bottom:-16px}
+  .sobre__logo img{height:60px;margin-top:-2px}
+}
