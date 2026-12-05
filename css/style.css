@@ -1,0 +1,584 @@
+/* ===== A Concha do Igbin · estilos base =====
+   Fotos, vídeos e logo são substituíveis (veja README.md).
+   Todas as cores e fontes ficam nas variáveis abaixo. */
+
+:root{
+  /* textura de papel (usada no celular do contato e no laptop do menu) */
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --preto:#000;
+  --branco:#fff;
+  --cinza:#D8D9DB;
+  --parede:#015C37;          /* verde da parede da exposição: ajuste aqui */
+  --parede-escura:#013F26;
+  /* ornamento das molduras (roseta dourada) e castiçal, em SVG */
+  --roseta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23fff4c2'/%3E%3Cstop offset='.45' stop-color='%23e0a43a'/%3E%3Cstop offset='1' stop-color='%236e3f06'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%234a2a04' stroke-width='.7'%3E%3Cpath id='p' d='M20 1c5 5 5 10 0 15c-5-5-5-10 0-15z'/%3E%3Cuse href='%23p' transform='rotate(45 20 20)'/%3E%3Cuse href='%23p' transform='rotate(90 20 20)'/%3E%3Cuse href='%23p' transform='rotate(135 20 20)'/%3E%3Cuse href='%23p' transform='rotate(180 20 20)'/%3E%3Cuse href='%23p' transform='rotate(225 20 20)'/%3E%3Cuse href='%23p' transform='rotate(270 20 20)'/%3E%3Cuse href='%23p' transform='rotate(315 20 20)'/%3E%3Ccircle cx='20' cy='20' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
+  --castical:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 115'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237a4a08'/%3E%3Cstop offset='.35' stop-color='%23ffe08a'/%3E%3Cstop offset='.6' stop-color='%23d39a32'/%3E%3Cstop offset='1' stop-color='%236b3f06'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%238d949b'/%3E%3Cstop offset='.4' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%239aa1a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 14C20 24 11 26 14 36S29 46 25 58S10 70 16 82S22 96 20 104' fill='none' stroke='%234a2a04' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M20 14C20 24 11 26 14 36S29 46 25 58S10 70 16 82S22 96 20 104' fill='none' stroke='url(%23o)' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M7 110Q20 96 33 110Z' fill='url(%23o)' stroke='%234a2a04' stroke-width='.6'/%3E%3Cellipse cx='20' cy='110' rx='14' ry='3.5' fill='url(%23o)' stroke='%234a2a04' stroke-width='.6'/%3E%3Cpath d='M15 10h10l-2 5h-6z' fill='url(%23s)' stroke='%235f666d' stroke-width='.5'/%3E%3Cpath d='M20 1v7' stroke='%23c9ced3' stroke-width='1.4' stroke-linecap='round'/%3E%3Cellipse cx='20' cy='9' rx='17' ry='3' fill='url(%23s)' stroke='%235f666d' stroke-width='.6'/%3E%3C/svg%3E");
+  --luz:#FFC46B;             /* cor da luz das velas */
+  --ink:#111;
+  --f-titulo:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-mao:"Sue Ellen Francisco","Reenie Beanie",cursive;
+  --f-galeria:"Schoolbell","Sue Ellen Francisco",cursive;
+  --f-texto:"Sora","Helvetica Neue",Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--ink);font:400 1rem/1.6 var(--f-texto)}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 1ª dobra · abertura ===== */
+.abertura{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:var(--preto);color:var(--branco);overflow:hidden}
+/* vídeo bem transparente sobre o fundo preto: só um detalhe de capa. Sem fade: aparece já rodando */
+.abertura__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.abertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(to bottom,transparent,var(--branco));z-index:1}
+.abertura__texto{position:relative;z-index:2;padding:0 1.4rem}
+.abertura h1{margin:0;font:400 clamp(1.8rem,5vw,3.8rem)/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.01em}
+.abertura__logo{position:absolute;z-index:2;top:clamp(.9rem,2.5vh,1.6rem);left:clamp(.9rem,2.5vw,1.8rem);height:clamp(60px,10vh,96px);width:auto;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+/* camerazinha na frente de "fotografia de terreiro" */
+.subtitulo{display:flex;align-items:center;justify-content:center;gap:.3em}
+.subtitulo__cam{height:.85em;width:auto}
+.subtitulo{margin:.2rem 0 0;font:clamp(1.35rem,2.5vw,2.1rem)/1 var(--f-mao)}
+.rolar{position:absolute;z-index:2;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));width:26px;height:44px;margin-left:-13px;border:2px solid var(--ink);border-radius:14px;transition:opacity .4s}
+.rolar span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:rola 1.8s ease-in-out infinite}
+.rolar.oculto{opacity:0;pointer-events:none}
+@keyframes rola{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+
+/* ===== 2ª dobra · registros ===== */
+.registros{padding:2rem 1.4rem 5rem;max-width:1180px;margin:0 auto}
+.destaques{list-style:none;margin:0 0 3rem;padding:0 0 .5rem;display:flex;gap:clamp(1rem,2.6vw,2.2rem);justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+.destaques::-webkit-scrollbar{display:none}
+.destaques li{flex:0 0 auto;width:clamp(93px,calc(9vw + 15px),127px)}
+.destaques button{all:unset;cursor:pointer;display:block;width:100%;text-align:center;font:400 .9rem/1.2 var(--f-texto)}
+.destaques button:focus-visible{outline:3px solid var(--luz);outline-offset:6px;border-radius:8px}
+.destaque__capa{position:relative;overflow:hidden;display:block;aspect-ratio:1;border-radius:50%;background:var(--preto);margin-bottom:.6rem}
+.destaque__emoji{display:block;width:1.5rem;height:1.5rem;margin:0 auto;object-fit:contain;transition:transform .3s}
+@media (hover:hover){.destaques button:hover .destaque__emoji{transform:scale(1.15)}}
+.destaque__capa img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+/* capa-hover (colorida) aparece por cima no hover, só em quem tem mouse */
+.destaque__capa .hover{opacity:0;transition:opacity .4s}
+@media (hover:hover){.destaques button:hover .destaque__capa .hover,.destaques button:focus-visible .destaque__capa .hover{opacity:1}}
+
+/* ===== 3ª dobra · sobre mim ===== */
+.sobre{background:var(--cinza);padding:0 1.4rem clamp(3rem,6vw,5rem)}
+.sobre__grade{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(4.5rem,6vw,5.5rem);align-items:center}
+.sobre__foto{position:relative;margin-top:-4.5rem;aspect-ratio:10/11;background:var(--preto) 50% 40%/cover;border-radius:0 64px 0 0}
+/* o logo sai 44px para a direita da foto: o gap da grade (mín. 4.5rem = 72px) e a margem no mobile precisam ser maiores que isso */
+.sobre__logo{position:absolute;z-index:1;right:-44px;bottom:-22px;width:92px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:600 .75rem/1.1 var(--f-texto);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sobre h2{margin:0;font:400 clamp(1.8rem,3.4vw,2.6rem)/1 var(--f-titulo);text-transform:uppercase;text-align:center}
+.sobre__nome{display:block;text-align:center;font:clamp(1.5rem,2.6vw,2rem)/1 var(--f-mao);color:#fff;margin:.1rem 0 1rem}
+/* texto um pouco menor, para o bloco caber na altura da foto ao lado */
+.sobre p{margin:0 0 .75rem;font-size:clamp(.8rem,.25rem + .75vw,.92rem);line-height:1.55;text-align:justify;hyphens:auto}
+.sobre p:last-child{margin-bottom:0}
+.sobre__texto{margin-top:-4.5rem} /* sobe junto com a foto, para os dois ficarem centralizados um com o outro */
+/* marcos com emoji no fim do texto */
+.sobre__marcos{list-style:none;margin:1.3rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(0,0,0,.12);display:grid;gap:.6rem;font-size:.93rem}
+.sobre__marcos li{display:grid;grid-template-columns:1.6rem 1fr;align-items:baseline}
+
+/* ===== 4ª dobra · exposição =====
+   Linha reta de quadros (carrossel) com fundo neutro. Os quadros dos lados ficam coloridos;
+   o do meio (selecionado) fica preto e branco, com as informações por cima (ref. enviada).
+   Fotos e textos de cada coleção ficam em js/exposicao.js.
+   A versão de painéis e a de molduras/velas estão guardadas em _arquivo/. */
+.exposicao{--fundo-expo:#E8E5E0;--acento:#F0561D;--quadro-h:min(62vh,540px);--quadro-h:min(62svh,540px);
+  position:relative;overflow:hidden;background:var(--fundo-expo);color:#1a1a1a;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(.8rem,2.5vh,1.8rem);
+  padding:clamp(1.5rem,4vh,3rem) 0}
+
+.expo__cab{display:flex;justify-content:space-between;align-items:baseline;width:100%;max-width:1200px;margin:0 auto;padding:0 1.4rem;
+  font:600 .75rem/1 var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:#77736d}
+.expo__cab h2{margin:0;font:inherit;color:#1a1a1a}
+/* chave "a concha do ìgbín" / "andanças": dois nomes, um tracinho embaixo do escolhido */
+.expo__cab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.expo__chave{grid-column:2;display:flex;gap:clamp(1.2rem,3vw,2.2rem)}
+.expo__chave button{all:unset;position:relative;cursor:pointer;padding:.35rem 0;font:400 clamp(1.15rem,1.9vw,1.45rem)/1 var(--f-galeria);letter-spacing:.01em;text-transform:lowercase;color:#8b867f;transition:color .25s}
+.expo__chave button::after{content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1.5px;border-radius:2px;background:#1a1a1a;transform:scaleX(0);transition:transform .35s cubic-bezier(.22,.7,.2,1)}
+.expo__chave button:hover{color:#1a1a1a}
+.expo__chave button[aria-pressed="true"]{color:#1a1a1a}
+.expo__chave button[aria-pressed="true"]::after{transform:none}
+.expo__chave button:focus-visible{outline:2px solid var(--acento);outline-offset:4px;border-radius:2px}
+.expo__janela{transition:opacity .28s}
+.expo__janela.trocando{opacity:0}
+.expo--um .expo__controles{visibility:hidden}
+@media (max-width:600px){
+  .expo__cab{grid-template-columns:1fr;justify-items:center;gap:.9rem}
+  .expo__chave{grid-column:1}
+}
+
+/* janela visível + trilho que desliza (o JS centraliza o quadro selecionado) */
+.expo__janela{position:relative;overflow:hidden;padding-block:1.6rem;touch-action:pan-y}
+.expo__trilho{position:relative;display:flex;align-items:center;list-style:none;margin:0;padding:0;
+  transition:transform .7s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.expo__item{position:relative;flex:0 0 auto;height:var(--quadro-h);aspect-ratio:var(--ar,3/4);margin:0 .5rem;container-type:inline-size;
+  transform:scale(.74);transition:transform .7s cubic-bezier(.22,.7,.2,1)}
+.expo__item.ativo{transform:none;z-index:1}
+
+.expo__quadro{all:unset;position:absolute;inset:0;cursor:pointer;border-radius:5px;overflow:hidden;background:#2b2926;
+  box-shadow:0 1.4rem 2.2rem -1.2rem rgba(0,0,0,.5)}
+.expo__quadro img{width:100%;height:100%;max-width:none;object-fit:contain;transition:filter .7s}
+.expo__quadro:focus-visible{outline:3px solid var(--acento);outline-offset:4px}
+.expo__item:not(.ativo) .expo__quadro:hover img{filter:brightness(1.06)}
+.ativo .expo__quadro{cursor:default}
+.ativo .expo__quadro img{filter:grayscale(1) contrast(1.08) brightness(.88)}
+/* escurece em cima e embaixo para os textos aparecerem */
+.expo__quadro::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;
+  background:linear-gradient(rgba(0,0,0,.4),transparent 25%)}
+.ativo .expo__quadro::after{opacity:1}
+
+/* informações (minimalistas): só o nome em cima e "ver fotos" no canto de baixo */
+.expo__info{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(14px,3.2cqi);pointer-events:none;
+  color:#f7f3ee;opacity:0;transition:opacity .4s}
+.ativo .expo__info{opacity:1;transition-delay:.35s}
+.ativo .expo__info button{pointer-events:auto}
+.expo__titulo{margin:0;font:400 max(22px,5.2cqi)/1.05 var(--f-galeria);letter-spacing:.01em;text-align:center;
+  text-shadow:0 .05em .5em rgba(0,0,0,.35)}
+/* traçado à mão em volta do quadro selecionado: fica no vão de fora da foto (nunca entra na imagem).
+   O caminho é gerado em js/exposicao.js; os 16px daqui precisam bater com VAO lá. */
+.expo__traco{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);overflow:visible;pointer-events:none;
+  opacity:0;transition:opacity .3s}
+.ativo .expo__traco{opacity:1}
+.expo__traco path{fill:none;stroke:rgba(30,28,26,.78);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* "ver fotos": discreto, contorno branco, fundo translúcido com blur */
+.expo__ver{all:unset;align-self:flex-start;margin-top:auto;cursor:pointer;padding:.55em .95em;border:1px solid rgba(255,255,255,.85);border-radius:3px;color:#fff;
+  background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font:400 max(11px,1.5cqi)/1 var(--f-texto);letter-spacing:.04em;text-transform:lowercase;transition:background .25s}
+.expo__ver:hover{background:rgba(255,255,255,.24)}
+.expo__ver:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* pulo invisível da rolagem infinita */
+.expo__trilho.sem-anim,.expo__trilho.sem-anim .expo__item,.expo__trilho.sem-anim .expo__quadro img,
+.expo__trilho.sem-anim .expo__info,.expo__trilho.sem-anim .expo__quadro::after,
+.expo__trilho.sem-anim .expo__traco,.expo__trilho.sem-anim .expo__traco path{transition:none!important}
+
+/* setas */
+.expo__controles{display:flex;justify-content:center;align-items:center;gap:1.4rem;font:600 .8rem/1 var(--f-texto);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.expo__seta{all:unset;cursor:pointer;display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid #1a1a1a;border-radius:50%;transition:background .2s,color .2s,opacity .2s}
+.expo__seta:hover{background:#1a1a1a;color:var(--fundo-expo)}
+.expo__seta:disabled{opacity:.25;cursor:default;background:none;color:inherit}
+.expo__seta:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.expo__seta svg{width:1.1rem;height:1.1rem}
+@media (prefers-reduced-motion:reduce){.expo__trilho,.expo__item{transition:none}}
+/* só no celular: o quadro nunca passa de 80% da largura da tela (fotos deitadas ficavam enormes)
+   e é mais baixo; o título e o "ver fotos" ficam menores. O desktop não muda. */
+@media (max-width:760px){
+  .exposicao{--quadro-h:min(52vh,440px);--quadro-h:min(52svh,440px)}
+  .expo__item{height:min(var(--quadro-h),calc(80vw / (var(--ar,3/4))))}
+  .expo__titulo{font-size:clamp(15px,6.5cqi,20px)}
+  .expo__info{padding:max(10px,3.2cqi)}
+  .expo__ver{font-size:11px;padding:.45em .8em}
+}
+
+/* ===== 5ª dobra · contato ===== */
+.contato{position:relative;z-index:2;background:var(--preto);color:var(--branco);padding:2.4rem 1.4rem 1.2rem;overflow-x:clip}
+.contato__in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem 3rem}
+.contato h2{margin:0 0 .4rem;font:400 clamp(1.8rem,3.4vw,2.6rem)/1 var(--f-titulo);text-transform:uppercase}
+.contato a{color:inherit;text-underline-offset:4px}
+
+/* ---- o celular flip (desenhado em CSS, jeito de ilustração) ----
+   --u é a unidade de tamanho: muda ela e o celular inteiro cresce ou diminui
+   --grao é uma textura de papel por cima das cores (tira o ar "digital") */
+.contato{--holo:#d9efb8;--rosa:#e27aa8;--rosa-esc:#b9477c;--traco:#f1e6d6;}
+/* a faixa preta tem a altura do celular fechado: ao abrir, a tampa e o holograma passam por cima da borda de cima */
+.flip{--u:.62px;margin-top:calc(-190 * var(--u));position:relative;display:flex;align-items:flex-start;gap:calc(40 * var(--u))}
+.flip__cel{all:unset;position:relative;flex:none;cursor:pointer;width:calc(168 * var(--u));height:calc(392 * var(--u));perspective:calc(1400 * var(--u));
+  transform:rotate(-5deg);transition:transform .4s;-webkit-tap-highlight-color:transparent}
+.flip__cel:hover{transform:rotate(-3deg)}
+.flip__cel:focus-visible{outline:2px dashed var(--traco);outline-offset:10px;border-radius:20px}
+
+/* tampa: gira na dobradiça. Fechada = dobrada por cima do teclado, mostrando o lado de fora */
+.flip__tampa{position:absolute;z-index:2;left:0;top:0;width:100%;height:calc(190 * var(--u));transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:translateY(calc(10 * var(--u))) rotateX(-180deg) translateZ(-2px);transition:transform 1s cubic-bezier(.5,.05,.25,1)}
+.flip.aberto .flip__tampa{transform:none}
+/* contorno creme de "traço" + textura de papel em todas as peças rosa */
+.flip__face,.flip__base{background:var(--grao),var(--rosa);background-blend-mode:multiply;
+  box-shadow:0 0 0 calc(2.5 * var(--u)) var(--traco),inset calc(-6 * var(--u)) calc(-6 * var(--u)) 0 rgba(120,20,70,.22)}
+.flip__face{position:absolute;inset:0;border-radius:calc(26 * var(--u)) calc(24 * var(--u)) calc(9 * var(--u)) calc(10 * var(--u));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip__alto-falante{position:absolute;left:50%;top:calc(12 * var(--u));width:calc(40 * var(--u));height:calc(4 * var(--u));margin-left:calc(-20 * var(--u));border-radius:9px;background:repeating-linear-gradient(90deg,#4a2236 0 2px,transparent 2px 4px)}
+/* telinha LCD verde-acinzentada, de celular antigo */
+.flip__tela{position:absolute;left:calc(16 * var(--u));right:calc(16 * var(--u));top:calc(26 * var(--u));bottom:calc(18 * var(--u));border-radius:calc(5 * var(--u));
+  background:var(--grao),linear-gradient(170deg,#c9d6a4,#a9b982);background-blend-mode:multiply;
+  box-shadow:0 0 0 calc(4 * var(--u)) #3a2230,inset calc(3 * var(--u)) calc(3 * var(--u)) 0 rgba(0,0,0,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6 * var(--u));color:#2b3320;font:400 calc(16 * var(--u))/1 var(--f-galeria);
+  filter:brightness(.55) saturate(.6);transition:filter .5s .7s}
+.flip.aberto .flip__tela{filter:none}
+.flip__tela-topo{position:absolute;left:calc(9 * var(--u));right:calc(9 * var(--u));top:calc(8 * var(--u));display:flex;align-items:flex-end;gap:2px;font-size:calc(13 * var(--u))}
+.flip__tela-topo i{width:calc(3 * var(--u));background:#2b3320}
+.flip__tela-topo i:nth-child(1){height:calc(4 * var(--u))}.flip__tela-topo i:nth-child(2){height:calc(7 * var(--u))}.flip__tela-topo i:nth-child(3){height:calc(10 * var(--u))}
+.flip__tela-topo b{margin-left:auto;font-weight:400}
+.flip__tela-vc{font:400 calc(34 * var(--u))/1 var(--f-titulo);letter-spacing:.04em}
+.flip__tela-txt{animation:pisca 1.2s steps(2) infinite}
+@keyframes pisca{50%{opacity:.3}}
+/* lado de fora da tampa */
+.flip__face--fora{transform:rotateX(180deg)}
+.flip__camera{position:absolute;left:50%;top:calc(10 * var(--u));width:calc(24 * var(--u));height:calc(24 * var(--u));margin-left:calc(-12 * var(--u));border-radius:50%;background:#3a2230;display:grid;place-items:center}
+.flip__camera i{width:calc(10 * var(--u));height:calc(10 * var(--u));border-radius:50%;background:#6f5a7a;box-shadow:inset calc(2 * var(--u)) calc(2 * var(--u)) 0 rgba(255,255,255,.35)}
+.flip__visor{position:absolute;left:calc(34 * var(--u));right:calc(34 * var(--u));top:calc(42 * var(--u));height:calc(56 * var(--u));border-radius:calc(8 * var(--u));background:#3a2230;display:grid;place-items:center}
+.flip__visor span{width:80%;height:70%;border-radius:3px;background:var(--grao),#b7c693;background-blend-mode:multiply;display:grid;place-items:center;color:#2b3320;font:400 calc(17 * var(--u))/1 var(--f-galeria)}
+.flip__logo-fora{position:absolute;left:50%;top:calc(106 * var(--u));height:calc(66 * var(--u));transform:translateX(-50%);opacity:.92}.flip__fresta{position:absolute;left:50%;bottom:calc(10 * var(--u));width:calc(26 * var(--u));height:calc(3 * var(--u));margin-left:calc(-13 * var(--u));border-radius:9px;background:rgba(58,34,48,.6)}
+/* a lesminha andando devagar na telinha */
+.flip__tela-lesma{display:block;width:calc(64 * var(--u));margin-top:calc(8 * var(--u));filter:grayscale(1) contrast(1.4) brightness(.55);mix-blend-mode:multiply}
+.flip__tela-lesma img{display:block;width:100%}
+.flip.aberto .flip__tela-lesma{animation:lesma 9s ease-in-out 1.2s infinite alternate}
+@keyframes lesma{from{transform:translateX(calc(-18 * var(--u)))}to{transform:translateX(calc(18 * var(--u)))}}
+/* ervas saindo de trás do celular e no canto do holograma */
+.flip__cel{z-index:1}
+.flip__erva{position:absolute;z-index:0;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.flip__erva--alfazema{left:calc(-62 * var(--u));top:calc(120 * var(--u));height:calc(280 * var(--u));transform:rotate(-22deg);transform-origin:70% 100%}
+.flip__erva--arruda{left:calc(120 * var(--u));top:calc(230 * var(--u));height:calc(190 * var(--u));transform:rotate(28deg);transform-origin:20% 100%}
+.flip.aberto .flip__erva--alfazema{transform:rotate(-28deg)}
+.flip.aberto .flip__erva--arruda{transform:rotate(34deg)}
+.holo__erva{position:absolute;right:-22px;top:-30px;width:58px;transform:rotate(18deg);pointer-events:none}/* dobradiça e teclado */
+.flip__dobradica{position:absolute;left:calc(8 * var(--u));right:calc(8 * var(--u));top:calc(186 * var(--u));height:calc(18 * var(--u));border-radius:9px;background:var(--rosa-esc);box-shadow:0 0 0 calc(2.5 * var(--u)) var(--traco);z-index:-1}
+.flip__base{position:absolute;left:0;right:0;bottom:0;height:calc(192 * var(--u));border-radius:calc(9 * var(--u)) calc(10 * var(--u)) calc(26 * var(--u)) calc(24 * var(--u));overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;padding-top:calc(12 * var(--u))}
+.flip__nav{display:flex;align-items:center;gap:calc(6 * var(--u));margin-bottom:calc(9 * var(--u))}
+.flip__nav i{width:calc(16 * var(--u));height:calc(9 * var(--u));border-radius:40%;background:var(--traco)}
+.flip__nav b{width:calc(32 * var(--u));height:calc(32 * var(--u));border-radius:50%;border:calc(3 * var(--u)) solid var(--traco);box-sizing:border-box}
+.flip__teclas{display:grid;grid-template-columns:repeat(3,calc(36 * var(--u)));gap:calc(5 * var(--u)) calc(6 * var(--u))}
+.flip__teclas i{height:calc(20 * var(--u));border-radius:calc(7 * var(--u)) calc(5 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u));background:var(--traco);
+  box-shadow:inset 0 calc(-2 * var(--u)) 0 rgba(120,20,70,.25);display:grid;place-items:center;font:400 calc(14 * var(--u))/1 var(--f-galeria);font-style:normal;color:#5b2a43}
+.flip__queixo{margin-top:auto;align-self:stretch;height:calc(26 * var(--u));display:grid;place-items:center}
+.flip__queixo i{width:calc(30 * var(--u));height:calc(4 * var(--u));border-radius:9px;background:repeating-linear-gradient(90deg,#4a2236 0 2px,transparent 2px 4px)}
+
+/* ---- o holograma que sai da telinha (mais suave, com textura) ---- */
+.holo{position:relative;width:min(290px,calc(100vw - 104px - 25px - 2.8rem - 10px));margin-top:calc(-10 * var(--u));
+  visibility:hidden;transition:visibility 0s .9s}
+.flip.aberto .holo{visibility:visible;transition-delay:0s}
+.holo__feixe{position:absolute;right:100%;top:calc(30 * var(--u));width:calc(58 * var(--u));height:calc(150 * var(--u));margin-right:-2px;
+  background:linear-gradient(90deg,rgba(217,239,184,.4),rgba(217,239,184,.03));clip-path:polygon(0 32%,100% 0,100% 100%,0 68%);
+  opacity:0;transition:opacity .4s .8s}
+.flip.aberto .holo__feixe{opacity:1}
+.holo__painel{position:relative;padding:1rem 1.1rem 1.1rem;border:1.5px dashed rgba(217,239,184,.6);border-radius:10px 6px 12px 7px;color:var(--holo);
+  background:var(--grao),#141812;background-blend-mode:overlay;
+  box-shadow:0 0 22px rgba(217,239,184,.12);
+  transform-origin:0 40%;transform:rotate(-2deg) scale(.15);opacity:0;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1) .9s,opacity .4s .9s}
+.flip.aberto .holo__painel{transform:rotate(-2deg);opacity:1;animation:tremula 6s 2s infinite}
+@keyframes tremula{0%,93%,100%{opacity:1}94%{opacity:.6}96%{opacity:.9}97%{opacity:.7}}
+.holo__titulo{margin:0 0 .75rem;font:400 1.3rem/1 var(--f-galeria)}
+.holo__lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.holo__lista a{display:flex;align-items:center;gap:.5rem;padding:.5rem .55rem;border:1px solid rgba(217,239,184,.28);border-radius:7px 4px 8px 5px;text-decoration:none;
+  font:400 1rem/1 var(--f-galeria);transition:background .2s,border-color .2s}
+.holo__lista a:hover,.holo__lista a:focus-visible{background:rgba(217,239,184,.12);border-color:rgba(217,239,184,.75);outline:none}
+.holo__lista svg,.holo__lista img{flex:none;width:20px;height:20px}
+.holo__lista svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.holo__lista img{object-fit:contain}
+
+@media (max-width:760px){
+  /* no celular: tudo centralizado, e o holograma abre para CIMA, saindo da telinha */
+  .contato__in{grid-template-columns:1fr;text-align:center}
+  .flip{--u:.6px;margin-top:0;flex-direction:column-reverse;align-items:center;gap:calc(26 * var(--u))}
+  .flip__cel{transform:rotate(-4deg)}
+  /* ervas presas ao celular (que fica no meio, embaixo) */
+  .flip__erva--alfazema{left:calc(50% - 84 * var(--u) - 62 * var(--u));top:auto;bottom:calc(-8 * var(--u))}
+  .flip__erva--arruda{left:calc(50% - 84 * var(--u) + 120 * var(--u));top:auto;bottom:calc(-28 * var(--u))}
+  .holo{width:min(330px,100%);margin-top:0;text-align:left}
+  .holo__feixe{right:auto;top:100%;left:50%;width:150px;height:calc(26 * var(--u) + 60 * var(--u));margin:0 0 0 -75px;
+    background:linear-gradient(0deg,rgba(217,239,184,.45),rgba(217,239,184,.04));clip-path:polygon(0 0,100% 0,58% 100%,42% 100%)}
+  .holo__painel{transform-origin:50% 100%;transform:rotate(-1deg) scale(.15)}
+  .flip.aberto .holo__painel{transform:rotate(-1deg)}
+  section.contato footer{margin-top:2.6rem;text-align:center}
+  /* no celular ele já aparece aberto: sem animação de abrir */
+  .flip__tampa,.flip__tela,.flip__erva,.holo,.holo__feixe,.holo__painel{transition:none!important}
+  .flip__cel{cursor:default}
+}
+.contato footer{max-width:1060px;margin:1.6rem auto 0;font-size:.8rem;color:#aaa}
+
+/* ===== galeria do "ver fotos" (js/galeria.js) ===== */
+dialog{border:0;padding:0;background:rgba(0,0,0,.92);color:#fff;width:100vw;max-width:none;height:100vh;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+/* a galeria: todas as fotos juntas, no mesmo fundo claro da exposição, rolando para baixo */
+dialog.vis{background:#E8E5E0;color:#1a1a1a;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+dialog.vis:focus{outline:none}
+.vis__topo{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;min-height:4rem;padding:.6rem 3.6rem;
+  background:rgba(232,229,224,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vis__titulo{margin:0;text-align:center;font:400 clamp(1.5rem,2.6vw,2.1rem)/1 var(--f-galeria)}
+.vis__fechar{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.2rem .5rem;font-size:2.2rem;line-height:1;cursor:pointer;color:inherit}
+/* fileiras de altura parecida (umas 2 por tela): cada foto no formato dela, sem cortar.
+   --h é a altura base da fileira; --r (largura ÷ altura de cada foto) vem de js/formatos.js */
+.vis__grade{--h:calc((100vh - 6rem) / 2.3);--h:calc((100dvh - 6rem) / 2.3);
+  list-style:none;margin:0 auto;padding:.6rem clamp(.6rem,2.5vw,2rem) 3rem;max-width:1600px;
+  display:flex;flex-wrap:wrap;gap:clamp(.4rem,.9vw,.75rem)}
+.vis__grade::after{content:"";flex:999 1 0} /* a última fileira não estica */
+@media (max-width:600px){.vis__grade{--h:calc((100vh - 6rem) / 3);--h:calc((100dvh - 6rem) / 3)}} /* no celular as fileiras esticam mais na largura */
+.vis__grade li{flex:var(--r,.75) 1 calc(var(--r,.75) * var(--h))}
+.vis__grade button{all:unset;display:block;width:100%;cursor:zoom-in;background:#d6d2cb;border-radius:3px;overflow:hidden}
+.vis__grade img{display:block;width:100%;height:auto;aspect-ratio:var(--r,.75);opacity:0;transition:opacity .5s,transform .5s}
+.vis__grade img.pronta{opacity:1}
+.vis__grade button:hover img{transform:scale(1.03)}
+.vis__grade button:focus-visible{outline:3px solid var(--acento,#F0561D);outline-offset:2px}
+
+/* a foto grande, por cima da grade, com × para fechar */
+.vis__zoom{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:3.6rem clamp(.5rem,5vw,4.5rem) 1.6rem;background:rgba(12,11,10,.96);color:#fff;touch-action:pan-y}
+.vis__zoom[hidden]{display:none}
+.vis__fechar--zoom{top:1.6rem}
+.vis__foto{max-width:100%;max-height:calc(100vh - 5.2rem);max-height:calc(100dvh - 5.2rem);width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .35s}
+.vis__foto.pronta{opacity:1}
+.vis__seta{position:absolute;top:50%;background:none;border:0;color:inherit;font-size:3rem;line-height:1;padding:.4rem .7rem;cursor:pointer;transform:translateY(-50%);opacity:.75;transition:opacity .2s}
+.vis__seta:hover{opacity:1}
+.vis__seta--ant{left:.4rem}.vis__seta--prox{right:.4rem}
+@media (max-width:600px){.vis__seta{display:none}.vis__zoom{padding-inline:0}}
+
+/* ===== destaques · stories ===== */
+dialog.stories[open]{display:grid;place-items:center;background:rgba(10,10,10,.96)}
+.stories__palco{position:relative;height:min(100vh - 2rem,860px);aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#000;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stories__palco::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:2;background:linear-gradient(rgba(0,0,0,.5),transparent);pointer-events:none}
+.stories__fundo,.stories__foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.stories__fundo{object-fit:cover;filter:blur(24px) brightness(.55);transform:scale(1.2)}
+.stories__foto{object-fit:contain}
+.stories__barras{position:absolute;top:10px;left:10px;right:10px;z-index:4;display:flex;gap:4px}
+.stories__barras span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.stories__barras i{display:block;height:100%;width:0;background:#fff}
+.stories__topo{position:absolute;top:20px;left:12px;right:6px;z-index:4;display:flex;align-items:center;gap:8px;font:600 .85rem/1 var(--f-texto);color:#fff}
+.stories__capa{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#333}
+.stories__fechar{margin-left:auto;padding:0 8px;background:none;border:0;color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+.stories__toque{position:absolute;top:70px;bottom:0;z-index:3;padding:0;background:none;border:0;cursor:pointer}
+.stories__toque--ant{left:0;width:35%}
+.stories__toque--prox{right:0;width:65%}
+@media (max-width:600px){
+  dialog.stories[open]{background:#000}
+  .stories__palco{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0}
+}
+
+/* ===== responsivo ===== */
+@media (max-width:760px){
+  .sobre__grade{grid-template-columns:1fr}
+  .sobre__foto{margin-top:-3rem;margin-right:3rem}
+  .sobre__texto{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rolar span{animation:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* ===== menu: laptop de brinquedo (cores do logo) =====
+   Fechado: um laptopzinho com alça no canto de baixo. Clicou, ele abre e a tela mostra o menu.
+   --l é a unidade de tamanho: muda ela e o laptop inteiro cresce ou diminui */
+.lap{--l:1px;--azul:#2a44cf;--azul-esc:#16238a;--gelo:#dcefee;--limao:#93c11d;--lavanda:#a7a3ef;--amarelo:#ecc94b;
+  position:fixed;bottom:12px;right:12px;z-index:60;font-family:var(--f-galeria)}
+/* fechado */
+.lap__fechado{all:unset;position:relative;display:block;cursor:pointer;width:calc(66 * var(--l));height:calc(56 * var(--l));transition:transform .25s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.lap__fechado:hover{transform:rotate(-4deg) scale(1.05)}
+.lap__fechado:focus-visible{outline:2px dashed var(--amarelo);outline-offset:6px;border-radius:14px}
+.lap__alca{position:absolute;left:50%;top:0;width:calc(30 * var(--l));height:calc(14 * var(--l));margin-left:calc(-15 * var(--l));
+  border:calc(4 * var(--l)) solid var(--limao);border-bottom:0;border-radius:calc(12 * var(--l)) calc(12 * var(--l)) 0 0}
+.lap__casco{position:absolute;left:0;right:0;bottom:0;height:calc(44 * var(--l));display:grid;place-items:center;
+  border-radius:calc(20 * var(--l)) calc(20 * var(--l)) calc(10 * var(--l)) calc(10 * var(--l));
+  background:var(--grao),var(--azul);background-blend-mode:multiply;
+  box-shadow:0 0 0 calc(2 * var(--l)) var(--gelo),inset 0 calc(-7 * var(--l)) 0 var(--azul-esc),0 4px 14px rgba(0,0,0,.35)}
+.lap__casco img{height:calc(30 * var(--l));margin-top:calc(-5 * var(--l))}
+.lap.aberto .lap__fechado{opacity:0;pointer-events:none}
+
+/* aberto */
+.lap__aberto{position:absolute;bottom:0;right:0;width:calc(300 * var(--l));padding-right:calc(28 * var(--l));perspective:calc(900 * var(--l));
+  transform-origin:100% 100%;transform:scale(.22);opacity:0;visibility:hidden;
+  transition:transform .35s cubic-bezier(.3,.9,.3,1.15),opacity .2s,visibility 0s .35s}
+.lap.aberto .lap__aberto{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.lap__tampa{position:relative;height:calc(236 * var(--l));padding:calc(12 * var(--l));transform-origin:50% 100%;transform:rotateX(-88deg);
+  transition:transform .6s cubic-bezier(.3,1.2,.4,1) .2s;
+  border-radius:calc(44 * var(--l)) calc(44 * var(--l)) calc(12 * var(--l)) calc(12 * var(--l)) / calc(34 * var(--l)) calc(34 * var(--l)) calc(12 * var(--l)) calc(12 * var(--l));
+  background:var(--grao),var(--azul);background-blend-mode:multiply;box-shadow:0 0 0 calc(2 * var(--l)) var(--gelo)}
+.lap.aberto .lap__tampa{transform:none}
+/* trava no topo da tampa, como nos laptops de brinquedo */
+.lap__tampa::before{content:"";position:absolute;left:50%;top:calc(-7 * var(--l));width:calc(46 * var(--l));height:calc(12 * var(--l));margin-left:calc(-23 * var(--l));
+  border-radius:calc(8 * var(--l)) calc(8 * var(--l)) 0 0;background:var(--limao);box-shadow:0 0 0 calc(2 * var(--l)) var(--gelo)}
+.lap__moldura{display:flex;gap:calc(8 * var(--l));height:100%;padding:calc(10 * var(--l));border-radius:calc(30 * var(--l)) calc(30 * var(--l)) calc(8 * var(--l)) calc(8 * var(--l)) / calc(24 * var(--l)) calc(24 * var(--l)) calc(8 * var(--l)) calc(8 * var(--l));
+  background:var(--grao),var(--azul-esc);background-blend-mode:multiply}
+/* telinha LCD com o menu */
+.lap__tela{flex:1;min-width:0;padding:calc(8 * var(--l)) calc(10 * var(--l));border-radius:calc(6 * var(--l));overflow:auto;
+  background:var(--grao),linear-gradient(170deg,#cddaa8,#adbd86);background-blend-mode:multiply;color:#26301c;
+  box-shadow:inset calc(3 * var(--l)) calc(3 * var(--l)) 0 rgba(0,0,0,.2)}
+.lap__oi{margin:0 0 calc(4 * var(--l));font-size:calc(12 * var(--l));line-height:1;opacity:.75}
+.lap__tela ul{list-style:none;margin:0;padding:0}
+.lap__tela li a{display:block;padding:calc(1.5 * var(--l)) calc(4 * var(--l));border-radius:3px;color:inherit;text-decoration:none;font-size:calc(15 * var(--l));line-height:1.15}
+.lap__tela li a::before{content:"› ";opacity:0}
+.lap__tela li a:hover,.lap__tela li a:focus-visible{background:#26301c;color:#cddaa8;outline:none}
+.lap__tela li a:hover::before,.lap__tela li a:focus-visible::before{opacity:1}
+.lap__paginas{margin-top:calc(5 * var(--l))!important;padding-top:calc(5 * var(--l))!important;border-top:1.5px dashed rgba(38,48,28,.45)}
+/* coluna do lado da tela: adesivo da lesminha, alto-falante e dois botões */
+.lap__lado{flex:none;width:calc(46 * var(--l));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(2 * var(--l)) 0}
+.lap__adesivo{width:calc(44 * var(--l));transform:rotate(-12deg);filter:drop-shadow(0 0 0 var(--gelo)) drop-shadow(0 0 1.5px var(--gelo))}
+.lap__falante{width:calc(28 * var(--l));height:calc(28 * var(--l));border-radius:50%;background:radial-gradient(circle,rgba(220,239,238,.55) 1.2px,transparent 1.6px) 0 0/calc(6 * var(--l)) calc(6 * var(--l))}
+.lap__botoes{display:flex;flex-direction:column;gap:calc(5 * var(--l))}
+.lap__botoes i{width:calc(26 * var(--l));height:calc(9 * var(--l));border-radius:9px;background:var(--lavanda)}
+.lap__botoes i+i{background:var(--limao)}
+/* base com teclado */
+.lap__base{position:relative;margin-top:calc(4 * var(--l));padding:calc(12 * var(--l)) calc(14 * var(--l)) calc(12 * var(--l));
+  border-radius:calc(10 * var(--l)) calc(10 * var(--l)) calc(26 * var(--l)) calc(26 * var(--l));
+  background:var(--grao),var(--azul);background-blend-mode:multiply;box-shadow:0 0 0 calc(2 * var(--l)) var(--gelo),inset 0 calc(-8 * var(--l)) 0 var(--azul-esc),0 10px 30px rgba(0,0,0,.4)}
+.lap__teclas{display:grid;grid-template-columns:repeat(10,1fr);gap:calc(3 * var(--l))}
+.lap__teclas i{height:calc(13 * var(--l));border-radius:calc(3 * var(--l));background:var(--gelo);box-shadow:inset 0 calc(-2 * var(--l)) 0 rgba(22,35,138,.3)}
+.lap__teclas i:nth-child(7n+3){background:var(--lavanda)}
+.lap__fileira{display:flex;align-items:center;gap:calc(6 * var(--l));margin-top:calc(7 * var(--l))}
+.lap__fileira b{width:calc(17 * var(--l));height:calc(17 * var(--l));border-radius:50%;background:var(--limao);box-shadow:inset 0 calc(-2 * var(--l)) 0 rgba(0,0,0,.2)}
+.lap__fileira b+b{background:var(--amarelo)}
+.lap__espaco{flex:1;height:calc(13 * var(--l));border-radius:calc(4 * var(--l));background:var(--gelo);box-shadow:inset 0 calc(-2 * var(--l)) 0 rgba(22,35,138,.3)}
+.lap__sair{all:unset;cursor:pointer;padding:calc(3 * var(--l)) calc(8 * var(--l));border-radius:calc(6 * var(--l));background:var(--amarelo);color:var(--azul-esc);
+  font:400 calc(13 * var(--l))/1 var(--f-galeria);box-shadow:inset 0 calc(-2 * var(--l)) 0 rgba(0,0,0,.2)}
+.lap__sair:hover{background:#f4d96f}
+.lap__sair:focus-visible{outline:2px solid var(--gelo);outline-offset:2px}
+/* mousezinho com fio */
+.lap__mouse{position:absolute;right:0;bottom:calc(14 * var(--l));width:calc(20 * var(--l));height:calc(28 * var(--l));border-radius:50% 50% 45% 45%;
+  background:var(--grao),var(--limao);background-blend-mode:multiply;box-shadow:0 0 0 calc(2 * var(--l)) var(--gelo)}
+.lap__mouse::before{content:"";position:absolute;left:50%;bottom:100%;width:calc(16 * var(--l));height:calc(22 * var(--l));
+  border:calc(2 * var(--l)) solid var(--gelo);border-right:0;border-bottom:0;border-radius:calc(14 * var(--l)) 0 0 0;transform:translateX(-100%)}
+@media (max-width:420px){.lap{--l:.92px;bottom:8px;right:8px}}
+
+/* ===== páginas avulsas (parceiros.html, promo.html) ===== */
+.pag{background:#E8E5E0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.pag__in{position:relative;flex:1;width:100%;max-width:820px;margin:0 auto;padding:clamp(4.5rem,10vh,7rem) 1.4rem 4rem}
+.pag__voltar{display:inline-block;margin-bottom:1.6rem;font:400 1.15rem/1 var(--f-galeria);color:#77736d;text-decoration:none}
+.pag__voltar:hover{color:#1a1a1a}
+.pag h1{margin:0 0 .8rem;font:400 clamp(2.2rem,6vw,3.6rem)/1 var(--f-titulo);text-transform:uppercase}
+.pag__intro{max-width:34rem;margin:0 0 2.4rem;font-size:1rem;color:#3a3733}
+.pag__erva{position:absolute;right:-1rem;top:2.5rem;width:clamp(90px,16vw,150px);transform:rotate(14deg);pointer-events:none;opacity:.95}
+.pag__botao{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;background:#2a44cf;color:#fff;text-decoration:none;font:400 1.25rem/1 var(--f-galeria);
+  box-shadow:0 0 0 2px #E8E5E0,0 0 0 4px #2a44cf;transition:transform .2s,background .2s}
+.pag__botao:hover{background:#16238a;transform:rotate(-1.5deg)}
+.parceiros{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+.parceiros a{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem;border-radius:10px;background:#fff;color:#1a1a1a;text-decoration:none;font:400 1.05rem/1.1 var(--f-galeria);text-align:center;transition:transform .2s}
+.parceiros a:hover{transform:translateY(-3px)}
+.parceiros img{height:80px;width:100%;object-fit:contain}
+.parceiros__vazio{grid-column:1/-1;padding:2.2rem;border:1.5px dashed #b8b2aa;border-radius:10px;text-align:center;font:400 1.2rem/1 var(--f-galeria);color:#8b867f}
+.pag__rodape{padding:1.4rem;background:#000;color:#aaa;font-size:.8rem;text-align:center}
+
+/* ---- parceiros: um cartão por pessoa (foto, nome, funções, sobre, créditos, botão) ---- */
+.pag__sub{margin:-.2rem 0 2.6rem;font:400 clamp(1.4rem,2.6vw,1.9rem)/1 var(--f-mao);color:#5d5953}
+.parcs{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.parc{display:grid;grid-template-columns:150px 1fr;gap:1.6rem;align-items:start;padding:1.4rem;border-radius:14px;background:#f4f2ee;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.parc__foto{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#d9d4cc;
+  font:400 2.2rem/1 var(--f-titulo);color:#a59f96;letter-spacing:.04em}
+.parc__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.parc__nome{margin:0;font:400 clamp(1.5rem,2.6vw,1.9rem)/1.05 var(--f-titulo);text-transform:uppercase;letter-spacing:.01em}
+.parc__nome em{font:400 .8em/1 var(--f-galeria);text-transform:none;color:#2a44cf;font-style:normal}
+.parc__funcoes{margin:.35rem 0 .8rem;font:600 .7rem/1.4 var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:#8b867f}
+.parc__sobre{margin:0 0 1rem;font-size:.92rem;line-height:1.6;color:#3a3733}
+/* créditos no jeito de ficha técnica: rótulo pequeno e cada trabalho numa etiqueta */
+.parc__creditos{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .45rem;margin:0 0 1.2rem;padding-top:.9rem;border-top:1px dashed #c9c3ba}
+.parc__creditos dt{flex-basis:100%;margin-bottom:.15rem;font:400 1.05rem/1 var(--f-galeria);color:#1a1a1a}
+.parc__creditos dd{margin:0}
+.parc__creditos dd span{display:inline-block;padding:.32rem .65rem;border-radius:999px;background:#dcefee;color:#16238a;font:600 .74rem/1 var(--f-texto);letter-spacing:.02em}
+.parc__botao{display:inline-block;padding:.6rem 1.1rem;border-radius:999px;background:#2a44cf;color:#fff;text-decoration:none;font:400 1.1rem/1 var(--f-galeria);transition:background .2s,transform .2s}
+.parc__botao:hover{background:#16238a;transform:rotate(-1.5deg)}
+@media (max-width:600px){
+  .parc{grid-template-columns:1fr;gap:1rem;padding:1.1rem}
+  .parc__foto{width:120px}
+}
+
+.contato__creditos{display:block;margin-top:.35rem;font-size:.72rem;color:#7d7d7d}
+.contato__creditos a{color:#aaa}
+
+/* observação pequena embaixo dos créditos de um parceiro */
+.parc__creditos:has(+ .parc__nota){margin-bottom:.6rem}
+.parc__nota{margin:0 0 1.2rem;font-size:.78rem;line-height:1.5;font-style:italic;color:#77736d}
+
+/* balaio de ofertas: o que tem no balaio, em etiquetas */
+.balaio{list-style:none;margin:-1.2rem 0 2.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.balaio li{padding:.4rem .8rem;border-radius:999px;background:#dcefee;color:#16238a;font:400 1.05rem/1 var(--f-galeria)}
+
+/* ---- celular: páginas avulsas mais compactas ---- */
+.pag{overflow-x:clip}                 /* a ervinha da direita não pode alargar a página */
+@media (max-width:600px){
+  .lap{--l:.8px}
+  .pag__in{padding:3.2rem 1.1rem 6.5rem}   /* espaço embaixo para o laptop não cobrir o fim */
+  .pag__erva{right:-.6rem;top:1.6rem;width:78px}
+  .pag__voltar{margin-bottom:1.1rem;font-size:1rem}
+  .pag h1{font-size:2rem}
+  .pag__sub{margin-bottom:1.6rem;font-size:1.25rem}
+  .pag__intro{font-size:.9rem;margin-bottom:1.6rem}
+  .pag__botao{font-size:1.05rem;padding:.7rem 1.1rem}
+  /* cartão: foto pequena ao lado do nome, o resto embaixo ocupando a largura toda */
+  .parcs{gap:1rem}
+  .parc{grid-template-columns:64px 1fr;gap:0 .9rem;padding:1rem;border-radius:12px}
+  .parc__txt{display:contents}
+  .parc__foto{grid-row:1/3;width:64px;border-radius:14px;font-size:1.25rem}
+  .parc__nome{grid-column:2;align-self:end;font-size:1.3rem}
+  .parc__funcoes{grid-column:2;align-self:start;margin:.25rem 0 0;font-size:.6rem;letter-spacing:.1em}
+  .parc__sobre,.parc__creditos,.parc__nota,.parc__botao{grid-column:1/-1}
+  .parc__sobre{margin:.9rem 0 .8rem;font-size:.85rem;line-height:1.55}
+  .parc__creditos{margin-bottom:.9rem;padding-top:.7rem}
+  .parc__creditos dt{font-size:.95rem}
+  .parc__creditos dd span{font-size:.68rem;padding:.28rem .55rem}
+  .parc__nota{font-size:.72rem}
+  .parc__botao{justify-self:start;font-size:.98rem;padding:.55rem 1rem}
+  .balaio{margin-top:-.6rem}
+  .balaio li{font-size:.95rem}
+}
+
+/* celular: espaço preto embaixo do rodapé, onde o laptop do menu fica sem cobrir texto */
+@media (max-width:760px){.contato{padding-bottom:5.4rem}.pag__rodape{padding-bottom:5.4rem}}
+
+/* ---- computador: páginas avulsas mais contidas (tamanhos menores) ---- */
+@media (min-width:601px){
+  .pag__in{max-width:720px;padding-top:clamp(3.5rem,8vh,5rem)}
+  .pag__voltar{font-size:1rem;margin-bottom:1.2rem}
+  .pag h1{font-size:clamp(2rem,4vw,2.7rem)}
+  .pag__sub{font-size:clamp(1.2rem,2vw,1.45rem);margin-bottom:2rem}
+  .pag__intro{font-size:.92rem}
+  .pag__erva{width:clamp(80px,11vw,115px)}
+  .pag__botao{font-size:1.1rem;padding:.75rem 1.2rem}
+  .parcs{gap:1.1rem}
+  .parc{grid-template-columns:110px 1fr;gap:1.3rem;padding:1.15rem;border-radius:12px}
+  .parc__foto{border-radius:18px;font-size:1.7rem}
+  .parc__nome{font-size:1.45rem}
+  .parc__funcoes{font-size:.64rem;margin:.3rem 0 .65rem}
+  .parc__sobre{font-size:.86rem;line-height:1.55;margin-bottom:.85rem}
+  .parc__creditos{padding-top:.75rem;margin-bottom:1rem}
+  .parc__creditos dt{font-size:.95rem}
+  .parc__creditos dd span{font-size:.68rem}
+  .parc__nota{font-size:.74rem}
+  .parc__botao{font-size:.98rem;padding:.5rem .95rem}
+}
+
+/* balaio: rótulo das etiquetas, "como funciona" em 3 passos e os selinhos */
+.balaio__rotulo{margin:0 0 .5rem;font:400 1.05rem/1 var(--f-galeria);color:#5d5953}
+.pag .balaio{margin:0 0 2.2rem}
+.balaio__tit{margin:0 0 .9rem;font:400 1.6rem/1 var(--f-titulo);text-transform:uppercase}
+.passos{list-style:none;counter-reset:passo;margin:0 0 1.6rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.passos li{counter-increment:passo;position:relative;padding:1rem 1rem 1.05rem;border-radius:12px;background:#f4f2ee}
+.passos li::before{content:counter(passo);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.6rem;border-radius:50%;background:#2a44cf;color:#fff;font:400 1.05rem/1 var(--f-galeria)}
+.passos b{display:block;margin-bottom:.3rem;font:400 1.2rem/1.1 var(--f-galeria);color:#1a1a1a}
+.passos span{display:block;font-size:.85rem;line-height:1.5;color:#3a3733}
+.balaio__selos{list-style:none;margin:0 0 1.8rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.balaio__selos li{font-size:.82rem;color:#5d5953}
+.balaio__selos li::before{content:"✓ ";color:#2a44cf;font-weight:600}
+@media (max-width:600px){
+  .passos{grid-template-columns:1fr;gap:.6rem}
+  .passos li{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;padding:.85rem}
+  .passos li::before{grid-row:1/3;margin:0}
+  .balaio__tit{font-size:1.35rem}
+}
+
+/* ---- galeria com vídeo, texto e ficha técnica (ex.: Confluência) ---- */
+.vis__sobre{max-width:1000px;margin:0 auto;padding:.8rem clamp(.9rem,2.5vw,2rem) 1.6rem}
+.vis__sobre[hidden]{display:none}
+.vis__video{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;box-shadow:0 1.2rem 2rem -1.2rem rgba(0,0,0,.45)}
+.vis__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vis__info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.4rem 2.6rem;margin-top:1.6rem}
+.vis__texto p{margin:0 0 .7rem;font-size:.92rem;line-height:1.65;color:#3a3733}
+.vis__ficha-tit{margin:0 0 .6rem;font:400 1.2rem/1 var(--f-galeria);color:#1a1a1a}
+.vis__ficha dl{margin:0;display:grid;gap:.45rem}
+.vis__ficha dl div{display:grid;gap:.05rem}
+.vis__ficha dt{font:600 .62rem/1.3 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:#8b867f}
+.vis__ficha dd{margin:0;font-size:.88rem;line-height:1.35;color:#1a1a1a}
+@media (max-width:700px){
+  .vis__info{grid-template-columns:1fr;gap:1.1rem}
+  .vis__texto p{font-size:.86rem}
+}
+
+/* vídeo: capa com play (quando não dá para incorporar) e link "assistir no YouTube" */
+.vis__video--link{display:block}
+.vis__video--link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vis__play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:rgba(20,20,20,.75);transition:background .2s}
+.vis__play::after{content:"";position:absolute;left:31px;top:15px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+.vis__video--link:hover .vis__play{background:#e62117}
+.vis__yt{margin:.55rem 0 0;text-align:right;font-size:.78rem}
+.vis__yt a{color:#77736d;text-underline-offset:3px}
+.vis__yt a:hover{color:#1a1a1a}
+
+/* logo desenhado dentro do círculo branco da foto do sobre mim */
+.sobre__logo{height:92px;overflow:hidden}
+.sobre__logo img{height:74px;width:auto;max-width:none;margin-top:-3px}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parceiros · A Concha do Ìgbín</title>
+  <meta name="description" content="Parceiros de A Concha do Ìgbín.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Schoolbell&family=Sue+Ellen+Francisco&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pag">
+  <!-- MENU · laptop de brinquedo (css: "menu: laptop de brinquedo"; js/menu.js).
+       O mesmo bloco está em parceiros.html e promo.html: se mudar um link, mude nos três -->
+  <nav class="lap" aria-label="Menu do site">
+    <button type="button" class="lap__fechado" aria-expanded="false" aria-controls="lap-menu" aria-label="Abrir menu">
+      <span class="lap__alca"></span>
+      <span class="lap__casco"><img src="assets/logos-e-icones/web/logo-vazado-branco.png" alt=""></span>
+    </button>
+    <div class="lap__aberto" id="lap-menu">
+      <div class="lap__tampa">
+        <div class="lap__moldura">
+          <div class="lap__tela">
+            <p class="lap__oi">pra onde vamos?</p>
+            <ul>
+              <li><a href="index.html#abertura">início</a></li>
+              <li><a href="index.html#registros">registros</a></li>
+              <li><a href="index.html#sobre">sobre mim</a></li>
+              <li><a href="index.html#exposicao">exposição</a></li>
+              <li><a href="index.html#contato">contato</a></li>
+            </ul>
+            <ul class="lap__paginas">
+              <li><a href="parceiros.html">parceiros</a></li>
+              <li><a href="promo.html">balaio de ofertas</a></li>
+            </ul>
+          </div>
+          <div class="lap__lado" aria-hidden="true">
+            <img class="lap__adesivo" src="assets/logos-e-icones/web/lesminha.png" alt="">
+            <span class="lap__falante"></span>
+            <span class="lap__botoes"><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="lap__base">
+        <span class="lap__teclas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lap__fileira"><b aria-hidden="true"></b><b aria-hidden="true"></b><span class="lap__espaco" aria-hidden="true"></span><button type="button" class="lap__sair">fechar ×</button></span>
+      </div>
+      <span class="lap__mouse" aria-hidden="true"></span>
+    </div>
+  </nav>
+  <main class="pag__in">
+    <img class="pag__erva" src="assets/logos-e-icones/web/arruda.png" alt="" aria-hidden="true">
+    <a class="pag__voltar" href="index.html">‹ voltar ao site</a>
+    <h1>Parceiros</h1>
+    <p class="pag__sub">amigos que caminham comigo</p>
+
+    <!-- Cada parceiro é um <li class="parc">, sempre na mesma ordem:
+           foto     → assets/parceiros/<nome>.jpg (quadrada). Sem a foto, aparece o quadrado com as iniciais.
+           nome     → como a pessoa quer ser chamada
+           funções  → o que ela faz, separado por " · "
+           sobre    → mini currículo, 2 ou 3 linhas
+           créditos → o que ela fez n'A Concha do Ìgbín: "função" + "no quê"
+           botão    → link para conhecer mais (deixe href="#" enquanto não tiver) -->
+    <ul class="parcs">
+
+      <li class="parc">
+        <span class="parc__foto"><img src="assets/parceiros/ary-leao.jpg" alt="Foto de Ary Leão" onerror="this.remove()"><b aria-hidden="true">AL</b></span>
+        <div class="parc__txt">
+          <h2 class="parc__nome">Ary Leão</h2>
+          <p class="parc__funcoes">roteirista · diretor · ilustrador · animador</p>
+          <p class="parc__sobre">Bacharel em Cinema e Audiovisual pelo CEUNSP, em Salto. Escreve, dirige, desenha e anima, com um olhar atento para a parte burocrática da realização audiovisual: aquela que faz um projeto sair do papel.</p>
+          <dl class="parc__creditos">
+            <dt>n'A Concha do Ìgbín</dt>
+            <dd><span>storymaker</span></dd>
+            <dd><span>ilustração e design do logo</span></dd>
+          </dl>
+          <p class="parc__nota">As ilustrações de folhas, do ìgbín e do meu logo espalhadas pelo site são todas dele.</p>
+          <a class="parc__botao" href="https://aryleaoportfolio.my.canva.site/" target="_blank" rel="noopener">conheça mais do Ary</a>
+        </div>
+      </li>
+
+      <li class="parc">
+        <span class="parc__foto"><img src="assets/parceiros/jonathan-jb-dev.jpg" alt="Foto de Jonathan, o JB Dev" onerror="this.remove()"><b aria-hidden="true">JB</b></span>
+        <div class="parc__txt">
+          <h2 class="parc__nome">Jonathan <em>“JB Dev”</em></h2>
+          <p class="parc__funcoes">desenvolvedor · sistemas · automações · sites</p>
+          <p class="parc__sobre">Desenvolvedor web especializado em soluções sob medida: sistemas, automações, landing pages e sites pensados para a rotina de cada cliente, com atenção à estrutura e à experiência de quem navega.</p>
+          <dl class="parc__creditos">
+            <dt>n'A Concha do Ìgbín</dt>
+            <dd><span>criação do primeiro site</span></dd>
+          </dl>
+          <p class="parc__nota">Foi ele quem tirou do papel o meu primeiro site, o ponto de partida de tudo o que A Concha do Ìgbín é hoje na internet.</p>
+          <a class="parc__botao" href="https://www.jbdev.com.br" target="_blank" rel="noopener">conheça mais da JB Dev</a>
+        </div>
+      </li>
+
+    </ul>
+  </main>
+  <footer class="pag__rodape">© <span id="ano">2026</span> A Concha do Ìgbín · Fotografia de Terreiro</footer>
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

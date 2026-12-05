@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Concha do Ìgbín · Fotografia de Terreiro</title>
+  <!-- o YouTube precisa saber o endereço do site para tocar o vídeo incorporado -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="A Concha do Ìgbín: fotografia documental de terreiro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Schoolbell&family=Sue+Ellen+Francisco&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- MENU · laptop de brinquedo (css: "menu: laptop de brinquedo"; js/menu.js).
+       O mesmo bloco está em parceiros.html e promo.html: se mudar um link, mude nos três -->
+  <nav class="lap" aria-label="Menu do site">
+    <button type="button" class="lap__fechado" aria-expanded="false" aria-controls="lap-menu" aria-label="Abrir menu">
+      <span class="lap__alca"></span>
+      <span class="lap__casco"><img src="assets/logos-e-icones/web/logo-vazado-branco.png" alt=""></span>
+    </button>
+    <div class="lap__aberto" id="lap-menu">
+      <div class="lap__tampa">
+        <div class="lap__moldura">
+          <div class="lap__tela">
+            <p class="lap__oi">pra onde vamos?</p>
+            <ul>
+              <li><a href="index.html#abertura">início</a></li>
+              <li><a href="index.html#registros">registros</a></li>
+              <li><a href="index.html#sobre">sobre mim</a></li>
+              <li><a href="index.html#exposicao">exposição</a></li>
+              <li><a href="index.html#contato">contato</a></li>
+            </ul>
+            <ul class="lap__paginas">
+              <li><a href="parceiros.html">parceiros</a></li>
+              <li><a href="promo.html">balaio de ofertas</a></li>
+            </ul>
+          </div>
+          <div class="lap__lado" aria-hidden="true">
+            <img class="lap__adesivo" src="assets/logos-e-icones/web/lesminha.png" alt="">
+            <span class="lap__falante"></span>
+            <span class="lap__botoes"><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="lap__base">
+        <span class="lap__teclas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lap__fileira"><b aria-hidden="true"></b><b aria-hidden="true"></b><span class="lap__espaco" aria-hidden="true"></span><button type="button" class="lap__sair">fechar ×</button></span>
+      </div>
+      <span class="lap__mouse" aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <!-- 1ª DOBRA · APRESENTAÇÃO -->
+  <section id="abertura" class="abertura" aria-label="Apresentação">
+    <!-- Vídeos: troque os arquivos em assets/video/ (veja js/main.js para os caminhos) -->
+    <video id="video-abertura" class="abertura__video" muted loop playsinline autoplay preload="auto" aria-hidden="true"
+           data-src-desktop="assets/video/abertura-desktop.mp4"
+           data-src-mobile="assets/video/abertura-mobile.mp4"></video>
+    <!-- logo completo colorido no canto de cima (assets/logos-e-icones/web/logo-completo.png) -->
+    <img class="abertura__logo" src="assets/logos-e-icones/web/logo-completo.png" alt="VictoriaC Films">
+    <div class="abertura__texto">
+      <h1>A Concha do Ìgbín</h1>
+      <p class="subtitulo"><img class="subtitulo__cam" src="assets/logos-e-icones/web/cam.png" alt="">fotografia de terreiro</p>
+    </div>
+    <a class="rolar" href="#registros" aria-label="Rolar para os registros"><span></span></a>
+  </section>
+
+  <!-- 2ª DOBRA · REGISTROS (galeria vertical, inspirada nos destaques do Instagram) -->
+  <section id="registros" class="registros" aria-labelledby="t-registros">
+    <h2 id="t-registros" class="so-leitor">Registros</h2>
+
+    <!-- Os destaques são montados por js/destaques.js (lista DESTAQUES no começo do arquivo).
+         Cada um tem sua pasta em assets/destaques/<nome>/: a capa (nome livre) e fotos/ -->
+    <ul class="destaques" aria-label="Destaques"></ul>
+  </section>
+
+  <!-- 3ª DOBRA · SOBRE MIM -->
+  <section id="sobre" class="sobre" aria-labelledby="t-sobre">
+    <div class="sobre__grade">
+      <!-- foto do sobre mim: assets/img/sobre.jpg (para trocar, é só substituir o arquivo) -->
+      <div class="sobre__foto" role="img" aria-label="Foto de Victoria Cristina, de perfil, de óculos" style="background-image:url('assets/img/sobre.jpg')">
+        <div class="sobre__logo"><img src="assets/logos-e-icones/web/logo-completo.png" alt="Logo VictoriaC Films"></div>
+      </div>
+      <div class="sobre__texto">
+        <h2 id="t-sobre">Sobre mim</h2>
+        <span class="sobre__nome">Victoria Cristina</span>
+        <p>Oi, eu sou a Victoria, fotógrafa e videomaker. Trabalho com audiovisual desde 2018 e sempre gostei mais do que acontece sem ensaio: um gesto, um olhar, o que fica entre um momento e outro.</p>
+        <p>Na fotografia, foi no terreiro que encontrei meu lugar. Numa cerimônia eu presto atenção em tudo: nos encontros, nas vestimentas, nos instrumentos, em quem ensina e em quem aprende. Um terreiro é feito das pessoas que estão ali, e cada comunidade tem o seu jeito. Entro respeitando esse jeito e sabendo o que está sendo confiado à minha câmera.</p>
+        <p>Quero que cada pessoa se reconheça nas fotos e que, daqui a muitos anos, possa abrir esse registro, reencontrar quem estava lá naquele dia e ver ali as tradições da casa guardadas. Pra mim, isso é uma forma de cuidado.</p>
+        <p>Mais do que perpetuar nossas festas, eu fotografo pra gente. Para lembrarmos de quem somos e de quem celebramos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4ª DOBRA · EXPOSIÇÃO (linha reta de quadros; o do meio fica P&B com as informações)
+       Fotos e textos de cada coleção: js/exposicao.js -->
+  <section id="exposicao" class="exposicao" aria-labelledby="t-exposicao" aria-roledescription="carrossel">
+    <div class="expo__cab">
+      <h2 id="t-exposicao">Exposição</h2>
+      <!-- chave entre as duas partes da exposição (quadros de cada uma em js/exposicao.js) -->
+      <div class="expo__chave" role="group" aria-label="Escolher a parte da exposição">
+        <button type="button" data-parte="concha" aria-pressed="true">a concha do ìgbín</button>
+        <button type="button" data-parte="andancas" aria-pressed="false">andanças</button>
+      </div>
+    </div>
+    <div class="expo__janela" id="expo-janela">
+      <ul class="expo__trilho" id="expo-trilho"></ul>
+    </div>
+    <div class="expo__controles">
+      <button type="button" class="expo__seta" id="expo-ant" aria-label="Coleção anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="expo__seta" id="expo-prox" aria-label="Próxima coleção">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5ª DOBRA · CONTATO -->
+  <!-- Celular flip rosa (feito em CSS, js/contato.js): abre quando a seção aparece
+       e da telinha sai um holograma com os contatos. Os links ficam na lista .holo__lista -->
+  <section id="contato" class="contato" aria-labelledby="t-contato">
+    <div class="contato__in">
+      <div class="contato__texto">
+        <h2 id="t-contato">Contato</h2>
+        <p>Para trabalhos, parcerias e orçamentos.</p>
+      </div>
+
+      <div class="flip">
+        <!-- ervas em volta do celular (ilustrações de assets/logos-e-icones/web/) -->
+        <img class="flip__erva flip__erva--alfazema" src="assets/logos-e-icones/web/alfazema-so-uma.png" alt="" aria-hidden="true">
+        <img class="flip__erva flip__erva--arruda" src="assets/logos-e-icones/web/arruda.png" alt="" aria-hidden="true">
+        <button type="button" class="flip__cel" aria-expanded="false" aria-controls="holo" aria-label="Abrir o celular e ver os contatos">
+          <span class="flip__tampa" aria-hidden="true">
+            <!-- lado de dentro: a tela -->
+            <span class="flip__face flip__face--dentro">
+              <span class="flip__alto-falante"></span>
+              <span class="flip__tela">
+                <span class="flip__tela-topo"><i></i><i></i><i></i><b class="flip__hora">12:56</b></span>
+                <span class="flip__tela-lesma"><img src="assets/logos-e-icones/web/lesminha.png" alt=""></span>
+                <span class="flip__tela-txt">conectando…</span>
+              </span>
+            </span>
+            <!-- lado de fora: câmera, visorzinho com a hora e o logo vazado -->
+            <span class="flip__face flip__face--fora">
+              <span class="flip__camera"><i></i></span>
+              <span class="flip__visor"><span class="flip__hora">12:56</span></span>
+              <img class="flip__logo-fora" src="assets/logos-e-icones/web/logo-vazado-branco.png" alt="">
+              <span class="flip__fresta"></span>
+            </span>
+          </span>
+          <span class="flip__dobradica" aria-hidden="true"></span>
+          <span class="flip__base" aria-hidden="true">
+            <span class="flip__nav"><i></i><i></i><b></b><i></i><i></i></span>
+            <span class="flip__teclas"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i></span>
+            <span class="flip__queixo"><i></i></span>
+          </span>
+        </button>
+
+        <div class="holo" id="holo">
+          <span class="holo__feixe" aria-hidden="true"></span>
+          <div class="holo__painel">
+            <img class="holo__erva" src="assets/logos-e-icones/web/ervinha3.png" alt="" aria-hidden="true">
+            <p class="holo__titulo">vamos conversar?</p>
+            <!-- links das redes -->
+            <ul class="holo__lista">
+              <li><a href="https://api.whatsapp.com/send?phone=5511942836072" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.7z"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4l.6 1.4c0 .3-.4.7-.6 1 .5 1 1.3 1.8 2.4 2.4.3-.2.7-.6 1-.6l1.4.6c0 .3 0 .6-.4.9-.9.7-2.2.5-3.6-.4a7.3 7.3 0 0 1-2.2-2.3c-.8-1.3-.9-2.3-.4-2.9z"/></svg><span>WhatsApp</span></a></li>
+              <li><a href="https://www.linkedin.com/in/victoriacris/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></svg><span>LinkedIn</span></a></li>
+              <li><a href="https://www.behance.net/victoricristin6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h4.2a2.3 2.3 0 0 1 0 4.6H3.5zM3.5 11.6h4.8a2.6 2.6 0 0 1 0 5.2H3.5zM3.5 7v9.8"/><path d="M14 13.4h6.5a3.2 3.2 0 1 0-1 2.6M14 13.4a3.2 3.2 0 0 0 5.6 2.2M14.6 8.3h4.6"/></svg><span>Behance</span></a></li>
+              <li><a href="https://www.instagram.com/victoriacfilms/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.1"/></svg><span>Instagram</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>© <span id="ano">2026</span> A Concha do Ìgbín · Fotografia de Terreiro
+      <!-- créditos curtos (os completos ficam em parceiros.html) -->
+      <span class="contato__creditos">logo por Ary Leão · <a href="parceiros.html">parceiros</a></span>
+    </footer>
+  </section>
+
+  <!-- Galeria de cada quadro da exposição ("ver fotos"): todas as fotos juntas, em ordem aleatória.
+       Clicar numa foto mostra ela grande, com × para fechar. Lista das fotos em js/galerias.js -->
+  <dialog id="visualizador" class="vis" tabindex="-1" aria-labelledby="vis-titulo">
+    <div class="vis__topo">
+      <h2 class="vis__titulo" id="vis-titulo"></h2>
+      <button type="button" class="vis__fechar" aria-label="Fechar galeria">×</button>
+    </div>
+    <!-- vídeo, texto e ficha técnica (só nas galerias que têm: video/texto/ficha em js/galerias.js) -->
+    <div class="vis__sobre" hidden></div>
+    <ul class="vis__grade"></ul>
+    <div class="vis__zoom" hidden>
+      <img class="vis__foto" alt="">
+      <button type="button" class="vis__fechar vis__fechar--zoom" aria-label="Fechar foto">×</button>
+      <button type="button" class="vis__seta vis__seta--ant" aria-label="Foto anterior">‹</button>
+      <button type="button" class="vis__seta vis__seta--prox" aria-label="Próxima foto">›</button>
+    </div>
+  </dialog>
+
+  <!-- Destaques em tela cheia, estilo stories -->
+  <dialog id="stories" class="stories" aria-label="Destaque">
+    <div class="stories__palco">
+      <img class="stories__fundo" alt="">
+      <img class="stories__foto" alt="">
+      <div class="stories__barras"></div>
+      <div class="stories__topo">
+        <img class="stories__capa" alt=""><span class="stories__nome"></span>
+        <button type="button" class="stories__fechar" aria-label="Fechar">×</button>
+      </div>
+      <button type="button" class="stories__toque stories__toque--ant" aria-label="Foto anterior"></button>
+      <button type="button" class="stories__toque stories__toque--prox" aria-label="Próxima foto"></button>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/destaques.js"></script>
+  <script src="js/exposicao.js"></script>
+  <script src="js/galerias.js"></script>
+  <script src="js/formatos.js"></script>
+  <script src="js/galeria.js"></script>
+  <script src="js/contato.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
