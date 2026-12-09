@@ -7,11 +7,13 @@
      video → código do vídeo no YouTube (o que vem depois de "v=" no link)
      texto → parágrafos da descrição
      ficha → ficha técnica: [ "função", "nome" ] em cada linha
+     alt   → descrição das fotos da galeria (para o Google e para leitor de tela). O site junta "foto N de X".
    Para atualizar a lista de uma pasta, peça ao Claude ou rode no PowerShell:
      (Get-ChildItem <pasta> -File).Name -join '", "'                                                    */
 
 var GALERIAS = {
   "colecao-1": {
+    alt: "Fotografia de terreiro: gira de Exus e Pombagiras",
     pasta: "assets/exposicao/cavuca-murundu/web/",
     mini: "assets/exposicao/cavuca-murundu/mini/",
     fotos: [
@@ -53,6 +55,7 @@ var GALERIAS = {
   },
   // um baiano, um coco
   "colecao-2": {
+    alt: "Fotografia de terreiro: gira de baianos",
     pasta: "assets/exposicao/um-baiano-um-coco/web/",
     mini: "assets/exposicao/um-baiano-um-coco/mini/",
     fotos: [
@@ -68,6 +71,7 @@ var GALERIAS = {
   },
   // quitandinha de erês
   "colecao-3": {
+    alt: "Fotografia de terreiro: festa de erês",
     pasta: "assets/exposicao/quitandinha-de-eres/web/",
     mini: "assets/exposicao/quitandinha-de-eres/mini/",
     fotos: [
@@ -86,6 +90,7 @@ var GALERIAS = {
   },
   // Chapéu de couro por Zambi abençoado
   "colecao-4": {
+    alt: "Fotografia de terreiro: gira de boiadeiros",
     pasta: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/",
     mini: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/mini/",
     fotos: [
@@ -96,6 +101,7 @@ var GALERIAS = {
   },
   // Conversa de malandro
   "colecao-5": {
+    alt: "Fotografia de terreiro: gira de malandros",
     pasta: "assets/exposicao/conversa-de-malandro/web/",
     mini: "assets/exposicao/conversa-de-malandro/mini/",
     fotos: [
@@ -117,6 +123,7 @@ var GALERIAS = {
   },
   // Xirê
   "xire": {
+    alt: "Fotografia de terreiro: xirê, a roda de dança aos orixás",
     pasta: "assets/exposicao/xire/web/",
     mini: "assets/exposicao/xire/mini/",
     fotos: [
@@ -156,6 +163,7 @@ var GALERIAS = {
   /* ---- andanças ---- */
   // quizás, quizás, quizás (fotos de Milão, originais em assets/exposicao/quizas-quizas-quizas/)
   "quizas": {
+    alt: "Fotografia espontânea de viagem por Milão, na Itália",
     pasta: "assets/exposicao/quizas-quizas-quizas/web/",
     mini: "assets/exposicao/quizas-quizas-quizas/mini/",
     fotos: [
@@ -172,6 +180,7 @@ var GALERIAS = {
   },
   // é carnaval no Brasil (originais em assets/exposicao/e-carnaval-no-brasil/)
   "anhembi": {
+    alt: "Fotografia do carnaval no Sambódromo do Anhembi, em São Paulo",
     pasta: "assets/exposicao/e-carnaval-no-brasil/web/",
     mini: "assets/exposicao/e-carnaval-no-brasil/mini/",
     fotos: [

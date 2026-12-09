@@ -178,6 +178,11 @@ button{font:inherit;color:inherit}
 .contato__in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem 3rem}
 .contato h2{margin:0 0 .4rem;font:400 clamp(1.8rem,3.4vw,2.6rem)/1 var(--f-titulo);text-transform:uppercase}
 .contato a{color:inherit;text-underline-offset:4px}
+/* onde atendo + a mesma ideia em espanhol e inglês (texto visível, só menor) */
+.contato__onde{margin:-.3rem 0 0;font-size:.85rem;line-height:1.45;color:#cfcfcf;max-width:46ch}
+.contato__onde+.contato__onde{margin-top:.3rem}
+.contato__outra{font-size:.78rem;color:#9a9a9a;font-style:italic}
+@media (max-width:760px){.contato__onde{margin-left:auto;margin-right:auto}}
 
 /* ---- o celular flip (desenhado em CSS, jeito de ilustração) ----
    --u é a unidade de tamanho: muda ela e o celular inteiro cresce ou diminui

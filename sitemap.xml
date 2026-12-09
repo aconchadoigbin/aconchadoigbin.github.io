@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas que o Google deve conhecer. Página nova pública: copie um bloco <url> e troque o endereço. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://aconchadoigbin.com.br/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://aconchadoigbin.com.br/promo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+</urlset>

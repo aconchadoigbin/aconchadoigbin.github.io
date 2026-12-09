@@ -14,7 +14,7 @@
   var grade = dlg.querySelector(".vis__grade");
   var zoom = dlg.querySelector(".vis__zoom");
   var foto = dlg.querySelector(".vis__foto");
-  var lista = [], idx = 0, voltarPara = null;
+  var lista = [], idx = 0, voltarPara = null, descricao = "";
 
   // embaralha (Fisher-Yates): cada ordem tem a mesma chance
   function embaralhar(a) {
@@ -81,12 +81,13 @@
       return { grande: g.pasta + f, mini: (g.mini || g.pasta) + f };
     });
     titulo.textContent = nome || "";
+    descricao = g.alt || ("Fotografia da coleção " + (nome || ""));
     // cada foto entra na fileira no formato dela (largura ÷ altura, de js/formatos.js)
     var formatos = typeof FORMATOS !== "undefined" ? FORMATOS : {};
     grade.innerHTML = lista.map(function (f, i) {
       var r = formatos[f.mini] || 0.75;
       return '<li style="--r:' + r + '"><button type="button" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '">' +
-        '<img src="' + esc(f.mini) + '" alt="" loading="lazy" decoding="async" onload="galeriaPronta(this)"></button></li>';
+        '<img src="' + esc(f.mini) + '" alt="' + esc(altDe(i)) + '" loading="lazy" decoding="async" onload="galeriaPronta(this)"></button></li>';
     }).join("");
     fecharZoom();
     document.body.style.overflow = "hidden";
@@ -100,11 +101,15 @@
     abrir(e.detail, item ? item.textContent : "");
   });
 
+  // descrição de cada foto (alt): a da galeria + "foto N de X"
+  function altDe(i) { return descricao + ", foto " + (i + 1) + " de " + lista.length; }
+
   // ---- foto grande ----
   function mostrar(i) {
     idx = (i + lista.length) % lista.length; // dá a volta nas pontas
     foto.classList.remove("pronta");
     foto.src = lista[idx].grande;
+    foto.alt = altDe(idx);
     new Image().src = lista[(idx + 1) % lista.length].grande; // pré-carrega a próxima
   }
   foto.addEventListener("load", function () { foto.classList.add("pronta"); });

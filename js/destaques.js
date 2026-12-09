@@ -5,6 +5,8 @@
      capa   → arquivo da capa dentro da pasta (nome livre: capa.jpg, concha.png...)
      hover  → (opcional) outra capa que aparece com o mouse em cima
      nome   → (opcional) imagem (ex.: emoji em PNG) que aparece no lugar do nome escrito
+     alt      → descrição curta da capa (para o Google e para leitor de tela)
+     altFotos → descrição das fotos do destaque; o site junta "foto N de X"
      fotos  → arquivos em <pasta>/fotos/, na ordem em que aparecem. Destaque sem fotos não abre.
               O site mostra as versões leves de <pasta>/web/ (mesmo nome): peça ao Claude para gerar
               quando colocar fotos novas. */
@@ -15,6 +17,8 @@ var DESTAQUES = {
     capa: "capa.jpg",        // recorte quadrado de "DESTAQUE - EXU.png" (círculo colorido no preto e branco)
     hover: "capa-hover.jpg", // mesmo recorte de "DESTAQUE - EXU - hover.png" (toda colorida)
     nome: "nome-exu-emoji.png", // emoji no lugar do nome escrito (o título continua para leitor de tela)
+    alt: "Pessoa agachada à luz de vela, em foto preto e branco com um círculo colorido",
+    altFotos: "Fotografia de terreiro: gira de Exu",
     fotos: [
       "1125.jpg", "IMG_0532.jpg", "IMG_0632.jpg", "IMG_0640.jpg", "IMG_0641.jpg", "IMG_0642.jpg",
       "IMG_0653.jpg", "IMG_0656.jpg", "IMG_0659.jpg", "IMG_0671.jpg", "IMG_0676.jpg", "IMG_0702.jpg",
@@ -45,7 +49,7 @@ var DESTAQUES = {
         ? '<img class="destaque__emoji" src="' + esc("assets/destaques/" + pasta + "/" + d.nome) + '" alt="' + esc(d.titulo) + '">'
         : esc(d.titulo);
       return '<li><button type="button" data-categoria="' + esc(pasta) + '"><span class="destaque__capa">' +
-        '<img src="' + esc(capaDe(pasta)) + '" alt="" onerror="this.hidden=true">' + hover + '</span>' + nome + '</button></li>';
+        '<img src="' + esc(capaDe(pasta)) + '" alt="' + esc(d.alt || "") + '" onerror="this.hidden=true">' + hover + '</span>' + nome + '</button></li>';
     }).join("");
   }
 
@@ -58,7 +62,7 @@ var DESTAQUES = {
   var capa = dlg.querySelector(".stories__capa");
   var nome = dlg.querySelector(".stories__nome");
 
-  var cat, lista, idx, decorrido, ultimo, pausado, carregando, raf, apertou;
+  var altFotos, cat, lista, idx, decorrido, ultimo, pausado, carregando, raf, apertou;
 
   // as fotos saem da pasta web/ (versões leves das originais em fotos/)
   function caminho(i) { return "assets/destaques/" + cat + "/web/" + lista[i]; }
@@ -66,7 +70,7 @@ var DESTAQUES = {
   function abrir(c) {
     var d = DESTAQUES[c];
     if (!d || !d.fotos.length) return;
-    cat = c; lista = d.fotos;
+    cat = c; lista = d.fotos; altFotos = d.altFotos || ("Destaque " + d.titulo);
     nome.textContent = d.titulo;
     capa.src = capaDe(c);
     barras.innerHTML = lista.map(function () { return "<span><i></i></span>"; }).join("");
@@ -81,6 +85,7 @@ var DESTAQUES = {
   function mostrar(i) {
     idx = i; decorrido = 0; carregando = true;
     foto.src = fundo.src = caminho(i);
+    foto.alt = altFotos + ", foto " + (i + 1) + " de " + lista.length;
     var bs = barras.children;
     for (var j = 0; j < bs.length; j++) bs[j].firstChild.style.width = j < i ? "100%" : "0";
     if (i + 1 < lista.length) new Image().src = caminho(i + 1); // pré-carrega a próxima

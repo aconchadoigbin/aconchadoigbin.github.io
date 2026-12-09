@@ -7,23 +7,24 @@
      foto   → caminho da foto de capa (vazio = quadro escuro)
      ar     → formato da foto, largura/altura (ex.: "4/3" deitada, "3/4" em pé), para não cortar
      titulo → nome da galeria, aparece em cima do quadro selecionado
+     alt    → descrição curta da foto de capa (para o Google e para quem usa leitor de tela)
      botao  → (opcional) texto do botão no lugar de "ver fotos" (ex.: "assistir", quando a galeria é um vídeo)
    Para uma galeria nova: copie uma linha, troque id/foto/ar/titulo e crie a lista das fotos em js/galerias.js. */
 
 var EXPOSICAO = {
   concha: [
-    { id: "colecao-1", foto: "assets/exposicao/cavuca-murundu/web/IMG_3538.jpg", ar: "4/3", titulo: "cavuca murundu" },
-    { id: "colecao-2", foto: "assets/exposicao/um-baiano-um-coco/web/IMG_7600.jpg", ar: "9/16", titulo: "um baiano, um coco" },
-    { id: "colecao-3", foto: "assets/exposicao/quitandinha-de-eres/web/VCF04648.jpg", ar: "16/9", titulo: "quitandinha de erês" },
-    { id: "colecao-4", foto: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/IMG_6958.jpg", ar: "9/16", titulo: "Chapéu de couro por Zambi abençoado" },
-    { id: "colecao-5", foto: "assets/exposicao/conversa-de-malandro/web/VCF09485.jpg", ar: "9/16", titulo: "Conversa de malandro" },
-    { id: "xire", foto: "assets/exposicao/xire/web/VCF03934.jpg", ar: "16/9", titulo: "Xirê" },
-    { id: "ela-e-maior", foto: "assets/exposicao/ela-e-maior-que-tudo/web/capa.jpg", ar: "16/9", titulo: "Ela é maior que tudo", botao: "assistir" }
+    { id: "colecao-1", foto: "assets/exposicao/cavuca-murundu/web/IMG_3538.jpg", ar: "4/3", titulo: "cavuca murundu", alt: "Duas pessoas em silhueta sob luz vermelha no terreiro, uma de chapéu de aba larga e charuto na mão, em gira de Exus e Pombagiras" },
+    { id: "colecao-2", foto: "assets/exposicao/um-baiano-um-coco/web/IMG_7600.jpg", ar: "9/16", titulo: "um baiano, um coco", alt: "Homem de chapéu de palha, camiseta vermelha e guias no pescoço, gesticulando durante gira de baianos" },
+    { id: "colecao-3", foto: "assets/exposicao/quitandinha-de-eres/web/VCF04648.jpg", ar: "16/9", titulo: "quitandinha de erês", alt: "Pessoa de turbante branco e chupeta, sentada no chão de braços abertos diante de cestos de frutas, em festa de erês" },
+    { id: "colecao-4", foto: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/IMG_6958.jpg", ar: "9/16", titulo: "Chapéu de couro por Zambi abençoado", alt: "Homem de chapéu de couro e guias no pescoço, fumando, em gira de boiadeiros" },
+    { id: "colecao-5", foto: "assets/exposicao/conversa-de-malandro/web/VCF09485.jpg", ar: "9/16", titulo: "Conversa de malandro", alt: "Mulher de vestido vermelho e branco erguendo um chapéu, ao lado de uma vela acesa, em gira de malandros" },
+    { id: "xire", foto: "assets/exposicao/xire/web/VCF03934.jpg", ar: "16/9", titulo: "Xirê", alt: "Pessoa de roupa branca rendada dançando no xirê, sob bandeirinhas de papel branco" },
+    { id: "ela-e-maior", foto: "assets/exposicao/ela-e-maior-que-tudo/web/capa.jpg", ar: "16/9", titulo: "Ela é maior que tudo", alt: "Grupo vestido de branco caminhando em procissão na areia da praia", botao: "assistir" }
   ],
   andancas: [
-    { id: "quizas", foto: "assets/exposicao/quizas-quizas-quizas/web/IMG_5574.jpg", ar: "3/4", titulo: "quizás, quizás, quizás" },
-    { id: "anhembi", foto: "assets/exposicao/e-carnaval-no-brasil/web/ECO04725-2.jpg", ar: "4/5", titulo: "é carnaval no Brasil" },
-    { id: "confluencia", foto: "assets/exposicao/confluencia/web/capa.jpg", ar: "16/9", titulo: "Confluência", botao: "assistir" }
+    { id: "quizas", foto: "assets/exposicao/quizas-quizas-quizas/web/IMG_5574.jpg", ar: "3/4", titulo: "quizás, quizás, quizás", alt: "Drinque com gelo e rodela de laranja desidratada, em foto de viagem por Milão" },
+    { id: "anhembi", foto: "assets/exposicao/e-carnaval-no-brasil/web/ECO04725-2.jpg", ar: "4/5", titulo: "é carnaval no Brasil", alt: "Alegoria de escola de samba com cavalos-marinhos e polvo brilhantes, no carnaval do Anhembi" },
+    { id: "confluencia", foto: "assets/exposicao/confluencia/web/capa.jpg", ar: "16/9", titulo: "Confluência", alt: "Bailarino sem camisa no meio da mata, cena do videodança Confluência", botao: "assistir" }
   ]
 };
 
@@ -51,7 +52,7 @@ var INFINITO = { concha: true, andancas: false };
   var copias = 3;   // quantas vezes a lista aparece no trilho (1 quando só tem um quadro)
 
   function quadro(c) {
-    var img = c.foto ? '<img src="' + esc(c.foto) + '" alt="" onerror="this.hidden=true">' : "";
+    var img = c.foto ? '<img src="' + esc(c.foto) + '" alt="' + esc(c.alt || c.titulo) + '" onerror="this.hidden=true">' : "";
     return '<li class="expo__item" style="--ar:' + esc(c.ar || "3/4") + '">' +
       '<button type="button" class="expo__quadro" aria-label="' + esc(c.titulo) + '">' + img + '</button>' +
       '<div class="expo__info">' +
