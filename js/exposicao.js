@@ -13,18 +13,18 @@
 
 var EXPOSICAO = {
   concha: [
-    { id: "colecao-1", foto: "assets/exposicao/cavuca-murundu/web/IMG_3538.jpg", ar: "4/3", titulo: "cavuca murundu", alt: "Duas pessoas em silhueta sob luz vermelha no terreiro, uma de chapéu de aba larga e charuto na mão, em gira de Exus e Pombagiras" },
-    { id: "colecao-2", foto: "assets/exposicao/um-baiano-um-coco/web/IMG_7600.jpg", ar: "9/16", titulo: "um baiano, um coco", alt: "Homem de chapéu de palha, camiseta vermelha e guias no pescoço, gesticulando durante gira de baianos" },
-    { id: "colecao-3", foto: "assets/exposicao/quitandinha-de-eres/web/VCF04648.jpg", ar: "16/9", titulo: "quitandinha de erês", alt: "Pessoa de turbante branco e chupeta, sentada no chão de braços abertos diante de cestos de frutas, em festa de erês" },
-    { id: "colecao-4", foto: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/IMG_6958.jpg", ar: "9/16", titulo: "Chapéu de couro por Zambi abençoado", alt: "Homem de chapéu de couro e guias no pescoço, fumando, em gira de boiadeiros" },
-    { id: "colecao-5", foto: "assets/exposicao/conversa-de-malandro/web/VCF09485.jpg", ar: "9/16", titulo: "Conversa de malandro", alt: "Mulher de vestido vermelho e branco erguendo um chapéu, ao lado de uma vela acesa, em gira de malandros" },
-    { id: "xire", foto: "assets/exposicao/xire/web/VCF03934.jpg", ar: "16/9", titulo: "Xirê", alt: "Pessoa de roupa branca rendada dançando no xirê, sob bandeirinhas de papel branco" },
-    { id: "ela-e-maior", foto: "assets/exposicao/ela-e-maior-que-tudo/web/capa.jpg", ar: "16/9", titulo: "Ela é maior que tudo", alt: "Grupo vestido de branco caminhando em procissão na areia da praia", botao: "assistir" }
+    { id: "colecao-1", foto: "assets/exposicao/cavuca-murundu/web/IMG_3538.jpg", ar: "4/3", titulo: "cavuca murundu", alt: "Duas pessoas em silhueta sob luz vermelha, com chapéu e charuto, em gira de Exus e Pombagiras na kimbanda" },
+    { id: "colecao-2", foto: "assets/exposicao/um-baiano-um-coco/web/IMG_7600.jpg", ar: "9/16", titulo: "um baiano, um coco", alt: "Baiano de chapéu de palha e guias no pescoço em gira de baianos na umbanda" },
+    { id: "colecao-3", foto: "assets/exposicao/quitandinha-de-eres/web/VCF04648.jpg", ar: "16/9", titulo: "quitandinha de erês", alt: "Erê de turbante e chupeta diante de cestos de frutas, em festa de erês no candomblé" },
+    { id: "colecao-4", foto: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/IMG_6958.jpg", ar: "9/16", titulo: "Chapéu de couro por Zambi abençoado", alt: "Boiadeiro de chapéu de couro fumando em gira de boiadeiros na umbanda" },
+    { id: "colecao-5", foto: "assets/exposicao/conversa-de-malandro/web/VCF09485.jpg", ar: "9/16", titulo: "Conversa de malandro", alt: "Mulher de vermelho e branco erguendo um chapéu ao lado de vela acesa, em gira de malandros no candomblé" },
+    { id: "xire", foto: "assets/exposicao/xire/web/VCF03934.jpg", ar: "16/9", titulo: "Xirê", alt: "Pessoa de roupa branca rendada dançando sob bandeirinhas no xirê do candomblé" },
+    { id: "ela-e-maior", foto: "assets/exposicao/ela-e-maior-que-tudo/web/capa.jpg", ar: "16/9", titulo: "Ela é maior que tudo", alt: "Grupo vestido de branco em procissão na areia da praia, em cerimônia do candomblé", botao: "assistir" }
   ],
   andancas: [
-    { id: "quizas", foto: "assets/exposicao/quizas-quizas-quizas/web/IMG_5574.jpg", ar: "3/4", titulo: "quizás, quizás, quizás", alt: "Drinque com gelo e rodela de laranja desidratada, em foto de viagem por Milão" },
-    { id: "anhembi", foto: "assets/exposicao/e-carnaval-no-brasil/web/ECO04725-2.jpg", ar: "4/5", titulo: "é carnaval no Brasil", alt: "Alegoria de escola de samba com cavalos-marinhos e polvo brilhantes, no carnaval do Anhembi" },
-    { id: "confluencia", foto: "assets/exposicao/confluencia/web/capa.jpg", ar: "16/9", titulo: "Confluência", alt: "Bailarino sem camisa no meio da mata, cena do videodança Confluência", botao: "assistir" }
+    { id: "quizas", foto: "assets/exposicao/quizas-quizas-quizas/web/IMG_5574.jpg", ar: "3/4", titulo: "quizás, quizás, quizás", alt: "Aperol spritz com rodela de laranja, em fotos de viagem e turismo pela Itália" },
+    { id: "anhembi", foto: "assets/exposicao/e-carnaval-no-brasil/web/ECO04725-2.jpg", ar: "4/5", titulo: "é carnaval no Brasil", alt: "Alegoria com cavalos-marinhos e polvo no desfile de carnaval do Anhembi, em São Paulo" },
+    { id: "confluencia", foto: "assets/exposicao/confluencia/web/capa.jpg", ar: "16/9", titulo: "Confluência", alt: "Bailarino sem camisa na mata, em cena do videodança Confluência", botao: "assistir" }
   ]
 };
 

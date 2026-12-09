@@ -13,7 +13,7 @@
 
 var GALERIAS = {
   "colecao-1": {
-    alt: "Fotografia de terreiro: gira de Exus e Pombagiras",
+    alt: "Fotografia de terreiro: gira de Exus e Pombagiras na kimbanda",
     pasta: "assets/exposicao/cavuca-murundu/web/",
     mini: "assets/exposicao/cavuca-murundu/mini/",
     fotos: [
@@ -55,7 +55,7 @@ var GALERIAS = {
   },
   // um baiano, um coco
   "colecao-2": {
-    alt: "Fotografia de terreiro: gira de baianos",
+    alt: "Fotografia de terreiro: gira de baianos na umbanda",
     pasta: "assets/exposicao/um-baiano-um-coco/web/",
     mini: "assets/exposicao/um-baiano-um-coco/mini/",
     fotos: [
@@ -71,7 +71,7 @@ var GALERIAS = {
   },
   // quitandinha de erês
   "colecao-3": {
-    alt: "Fotografia de terreiro: festa de erês",
+    alt: "Fotografia de terreiro: festa de erês no candomblé",
     pasta: "assets/exposicao/quitandinha-de-eres/web/",
     mini: "assets/exposicao/quitandinha-de-eres/mini/",
     fotos: [
@@ -90,7 +90,7 @@ var GALERIAS = {
   },
   // Chapéu de couro por Zambi abençoado
   "colecao-4": {
-    alt: "Fotografia de terreiro: gira de boiadeiros",
+    alt: "Fotografia de terreiro: gira de boiadeiros na umbanda",
     pasta: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/web/",
     mini: "assets/exposicao/chapeu-de-couro-por-zambi-abencoado/mini/",
     fotos: [
@@ -101,7 +101,7 @@ var GALERIAS = {
   },
   // Conversa de malandro
   "colecao-5": {
-    alt: "Fotografia de terreiro: gira de malandros",
+    alt: "Fotografia de terreiro: gira de malandros no candomblé",
     pasta: "assets/exposicao/conversa-de-malandro/web/",
     mini: "assets/exposicao/conversa-de-malandro/mini/",
     fotos: [
@@ -123,7 +123,7 @@ var GALERIAS = {
   },
   // Xirê
   "xire": {
-    alt: "Fotografia de terreiro: xirê, a roda de dança aos orixás",
+    alt: "Fotografia de terreiro: xirê, a roda de dança aos orixás no candomblé",
     pasta: "assets/exposicao/xire/web/",
     mini: "assets/exposicao/xire/mini/",
     fotos: [
@@ -163,7 +163,7 @@ var GALERIAS = {
   /* ---- andanças ---- */
   // quizás, quizás, quizás (fotos de Milão, originais em assets/exposicao/quizas-quizas-quizas/)
   "quizas": {
-    alt: "Fotografia espontânea de viagem por Milão, na Itália",
+    alt: "Fotos de viagem e turismo pela Itália",
     pasta: "assets/exposicao/quizas-quizas-quizas/web/",
     mini: "assets/exposicao/quizas-quizas-quizas/mini/",
     fotos: [

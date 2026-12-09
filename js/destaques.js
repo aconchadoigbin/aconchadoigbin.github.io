@@ -17,8 +17,8 @@ var DESTAQUES = {
     capa: "capa.jpg",        // recorte quadrado de "DESTAQUE - EXU.png" (círculo colorido no preto e branco)
     hover: "capa-hover.jpg", // mesmo recorte de "DESTAQUE - EXU - hover.png" (toda colorida)
     nome: "nome-exu-emoji.png", // emoji no lugar do nome escrito (o título continua para leitor de tela)
-    alt: "Pessoa agachada à luz de vela, em foto preto e branco com um círculo colorido",
-    altFotos: "Fotografia de terreiro: gira de Exu",
+    alt: "Pessoa agachada à luz de vela, em gira de Exu na kimbanda",
+    altFotos: "Fotografia de terreiro: gira de Exu na kimbanda",
     fotos: [
       "1125.jpg", "IMG_0532.jpg", "IMG_0632.jpg", "IMG_0640.jpg", "IMG_0641.jpg", "IMG_0642.jpg",
       "IMG_0653.jpg", "IMG_0656.jpg", "IMG_0659.jpg", "IMG_0671.jpg", "IMG_0676.jpg", "IMG_0702.jpg",
